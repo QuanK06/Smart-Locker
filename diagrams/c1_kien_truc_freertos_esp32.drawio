@@ -1,0 +1,84 @@
+<mxfile host="app.diagrams.net" modified="2026-12-24T11:10:00.000Z" agent="Antigravity" version="24.7.17" type="device">
+  <diagram id="c1-kien-truc-freertos" name="Phân bổ tác vụ FreeRTOS trên ESP32">
+    <mxGraphModel dx="1422" dy="820" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1280" pageHeight="540" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title -->
+        <mxCell id="title" value="HÌNH 1.5. SƠ ĐỒ PHÂN BỔ TÁC VỤ FREERTOS ĐA NHÂN TRÊN ESP32 CHO SMART LOCKER" style="text;html=1;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontSize=15.5;fontStyle=1;fontColor=#1A365D;" vertex="1" parent="1">
+          <mxGeometry x="180" y="14" width="920" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- CORE 0 Container -->
+        <mxCell id="c0_box" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EBF8FF;strokeColor=#2B6CB0;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="40" y="64" width="460" height="384" as="geometry" />
+        </mxCell>
+        <mxCell id="c0_hdr" value="CORE 0 (PRO_CPU) — TÁC VỤ MẠNG &amp; TRUYỀN THÔNG" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#2B6CB0;strokeColor=none;fontColor=#FFFFFF;fontSize=12;fontStyle=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="40" y="64" width="460" height="36" as="geometry" />
+        </mxCell>
+
+        <mxCell id="t_modem" value="Task_Modem4G_Manager (Priority: 4)&#xa;Khởi tạo SIM, kiểm tra đăng ký mạng LTE,&#xa;duy trì kết nối &amp; tự động reset module khi rớt sóng." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2B6CB0;strokeWidth=1.5;fontSize=11.5;fontColor=#1A202C;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="66" y="122" width="408" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="t_cloud" value="Task_Cloud_MQTT_HTTP (Priority: 3)&#xa;Nhận lệnh mở ngăn qua MQTT/HTTPs TLS,&#xa;đẩy trạng thái cửa &amp; gửi Heartbeat định kỳ lên Cloud." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2B6CB0;strokeWidth=1.5;fontSize=11.5;fontColor=#1A202C;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="66" y="226" width="408" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="t_ota" value="Task_Diag_Telemetry (Priority: 1)&#xa;Đọc cường độ tín hiệu RSSI, bộ nhớ Heap trống,&#xa;giám sát độ trễ mạng &amp; sẵn sàng hỗ trợ cập nhật OTA." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4299E1;strokeWidth=1.4;fontSize=11.5;fontColor=#1A202C;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="66" y="330" width="408" height="84" as="geometry" />
+        </mxCell>
+
+        <!-- IPC CENTER Container -->
+        <mxCell id="ipc_box" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEFCBF;strokeColor=#B7791F;strokeWidth=2;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="540" y="98" width="200" height="316" as="geometry" />
+        </mxCell>
+        <mxCell id="ipc_hdr" value="CƠ CHẾ GIAO TIẾP&#xa;LIÊN NHÂN (IPC)" style="text;html=1;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontSize=12;fontStyle=1;fontColor=#744210;" vertex="1" parent="1">
+          <mxGeometry x="550" y="108" width="180" height="40" as="geometry" />
+        </mxCell>
+
+        <mxCell id="q_cmd" value="Queue_UnlockCmd&#xa;(Lệnh mở hợp lệ)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B7791F;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#744210;" vertex="1" parent="1">
+          <mxGeometry x="560" y="164" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="q_evt" value="Queue_DoorEvent&#xa;(Sự kiện ĐÓNG / MỞ)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B7791F;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#744210;" vertex="1" parent="1">
+          <mxGeometry x="560" y="246" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="mtx_st" value="Mutex_SystemState&#xa;(Trạng thái 4 ngăn)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B7791F;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#744210;" vertex="1" parent="1">
+          <mxGeometry x="560" y="328" width="160" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- CORE 1 Container -->
+        <mxCell id="c1_box" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0FFF4;strokeColor=#2F855A;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="780" y="64" width="460" height="384" as="geometry" />
+        </mxCell>
+        <mxCell id="c1_hdr" value="CORE 1 (APP_CPU) — THỜI GIAN THỰC &amp; CHẤP HÀNH" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#2F855A;strokeColor=none;fontColor=#FFFFFF;fontSize=12;fontStyle=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="780" y="64" width="460" height="36" as="geometry" />
+        </mxCell>
+
+        <mxCell id="t_relay" value="Task_Relay_Control (Priority: 5)&#xa;Kích xung mở khóa Solenoid 12V (300–500 ms),&#xa;khóa liên động cấm bật nhiều ngăn cùng lúc." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2F855A;strokeWidth=1.5;fontSize=11.5;fontColor=#1A202C;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="806" y="122" width="408" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="t_sensor" value="Task_Door_Sensor (Priority: 4)&#xa;Quét 4 công tắc hành trình chu kỳ 20–50 ms,&#xa;lọc chống rung (debounce) &amp; tính timer mở quá hạn." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2F855A;strokeWidth=1.5;fontSize=11.5;fontColor=#1A202C;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="806" y="226" width="408" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="t_wdt" value="Task_Watchdog_Safety (Priority: 2)&#xa;Nuôi Task Watchdog Timer (TWDT), điều khiển&#xa;LED/Buzzer cảnh báo cục bộ &amp; lưu NVS trạng thái lõi." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#38A169;strokeWidth=1.4;fontSize=11.5;fontColor=#1A202C;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="806" y="330" width="408" height="84" as="geometry" />
+        </mxCell>
+
+        <!-- Arrows across IPC -->
+        <mxCell id="e_cmd_in" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#2B6CB0;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.25;entryX=0;entryY=0.5;" edge="1" parent="1" source="t_cloud" target="q_cmd"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_cmd_out" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#2F855A;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="q_cmd" target="t_relay"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <mxCell id="e_evt_in" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#2F855A;strokeWidth=2;endArrow=block;endFill=1;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="t_sensor" target="q_evt"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_evt_out" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#2B6CB0;strokeWidth=2;endArrow=block;endFill=1;exitX=0;exitY=0.5;entryX=1;entryY=0.75;" edge="1" parent="1" source="q_evt" target="t_cloud"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <mxCell id="e_mtx_l" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#B7791F;strokeWidth=1.5;dashed=1;endArrow=block;endFill=1;startArrow=block;startFill=1;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="mtx_st" target="t_ota"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_mtx_r" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#B7791F;strokeWidth=1.5;dashed=1;endArrow=block;endFill=1;startArrow=block;startFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="mtx_st" target="t_wdt"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- Footer Note -->
+        <mxCell id="footer" value="Lợi ích kiến trúc: Cô lập hoàn toàn độ trễ truyền thông 4G (I/O blocking) trên Core 0 khỏi các vòng quét cảm biến cửa và cắt xung Relay chính xác từng mili-giây trên Core 1, giúp cuộn dây Solenoid không bao giờ bị ngâm điện quá nhiệt khi rớt mạng." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EDF2F7;strokeColor=#A0AEC0;strokeWidth=1.2;fontSize=11.5;fontColor=#2D3748;align=center;" vertex="1" parent="1">
+          <mxGeometry x="40" y="470" width="1200" height="44" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

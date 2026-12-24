@@ -1,0 +1,106 @@
+<mxfile host="app.diagrams.net" modified="2026-12-24T11:34:00.000Z" agent="Antigravity" version="24.7.17" type="device">
+  <diagram id="c1-kien-truc-4g" name="Kiến trúc truyền thông 4G">
+    <mxGraphModel dx="1422" dy="820" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1360" pageHeight="580" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title -->
+        <mxCell id="title" value="HÌNH 1.8. SƠ ĐỒ KIẾN TRÚC TRUYỀN THÔNG IOT QUA MẠNG 4G LTE CHO TỦ SMART LOCKER" style="text;html=1;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontSize=15.5;fontStyle=1;fontColor=#1A365D;" vertex="1" parent="1">
+          <mxGeometry x="160" y="14" width="1040" height="32" as="geometry" />
+        </mxCell>
+
+        <!-- Zone 1: Locker -->
+        <mxCell id="z_locker" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0F4F8;strokeColor=#1E3A5F;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="28" y="66" width="252" height="386" as="geometry" />
+        </mxCell>
+        <mxCell id="z_locker_hdr" value="TỦ SMART LOCKER (4 NGĂN)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1E3A5F;strokeColor=none;fontColor=#FFFFFF;fontSize=11.5;fontStyle=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="28" y="66" width="252" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="esp" value="ESP32-WROOM-32&#xa;• UART2 (TX / RX / RST)&#xa;• Lệnh AT / TinyGSM&#xa;• Đóng gói JSON&#xa;• Hàng đợi Queue lệnh" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1D4ED8;strokeWidth=1.6;fontSize=11.5;fontColor=#1E3A8A;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="48" y="120" width="212" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="mod4g" value="MODULE 4G LTE&#xa;(A7670 / EC200U / SIM7600)&#xa;• SIM Data 4G (cấu hình APN)&#xa;• Ăng-ten dán/gắn ngoài tủ&#xa;• Chịu dòng xung ~2A" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FAF5FF;strokeColor=#6B46C1;strokeWidth=1.6;fontSize=11.5;fontColor=#44337A;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="48" y="294" width="212" height="134" as="geometry" />
+        </mxCell>
+        <mxCell id="e_uart" value="UART 115200 bps" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#1E3A5F;strokeWidth=1.8;endArrow=block;endFill=1;startArrow=block;startFill=1;fontSize=10;fontColor=#1A365D;" edge="1" parent="1" source="esp" target="mod4g"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- Zone 2: Telco -->
+        <mxCell id="z_telco" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FAF5FF;strokeColor=#6B46C1;strokeWidth=1.8;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="342" y="106" width="228" height="320" as="geometry" />
+        </mxCell>
+        <mxCell id="z_telco_hdr" value="HẠ TẦNG NHÀ MẠNG" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#6B46C1;strokeColor=none;fontColor=#FFFFFF;fontSize=11.5;fontStyle=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="342" y="106" width="228" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="bts" value="Trạm gốc 4G (eNodeB)&#xa;Mạng vô tuyến LTE&#xa;(Viettel / VNPT / MobiFone)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6B46C1;strokeWidth=1.5;fontSize=11;fontColor=#44337A;" vertex="1" parent="1">
+          <mxGeometry x="364" y="162" width="184" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="cgnat" value="Lõi EPC / CGNAT&#xa;Cấp IP nội bộ (NAT)&#xa;Chặn kết nối vào trực tiếp" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FED7D7;strokeColor=#9B2C2C;strokeWidth=1.5;fontSize=11;fontColor=#742A2A;" vertex="1" parent="1">
+          <mxGeometry x="364" y="294" width="184" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="e_epc" value="Lõi IP" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#6B46C1;strokeWidth=1.6;endArrow=block;endFill=1;startArrow=block;startFill=1;fontSize=10;fontColor=#44337A;" edge="1" parent="1" source="bts" target="cgnat"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- Zone 3: Security Layer -->
+        <mxCell id="z_sec" value="TẦNG MÃ HÓA &amp; XÁC THỰC&#xa;─────────────────&#xa;• TLS 1.2 / 1.3 (CA cert)&#xa;• Device ID + Token&#xa;• Cổng 8883 (MQTT TLS)&#xa;• Cổng 443 (HTTPs)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEFCBF;strokeColor=#B7791F;strokeWidth=2;fontSize=11;fontStyle=1;fontColor=#744210;align=center;" vertex="1" parent="1">
+          <mxGeometry x="632" y="182" width="182" height="178" as="geometry" />
+        </mxCell>
+
+        <!-- Zone 4: Cloud & Backend -->
+        <mxCell id="z_cloud" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E6FFFA;strokeColor=#2C7A7B;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="876" y="66" width="234" height="386" as="geometry" />
+        </mxCell>
+        <mxCell id="z_cloud_hdr" value="HẠ TẦNG CLOUD &amp; WEBHOOK" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#2C7A7B;strokeColor=none;fontColor=#FFFFFF;fontSize=11.5;fontStyle=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="876" y="66" width="234" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="broker" value="MQTT Broker (TLS)&#xa;• Topic lệnh mở (Sub)&#xa;• Topic cửa/heartbeat (Pub)&#xa;• LWT báo offline" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2C7A7B;strokeWidth=1.5;fontSize=11;fontColor=#234E52;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="896" y="116" width="194" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="fb" value="Firebase&#xa;(RTDB / Firestore / FCM)&#xa;• Lưu đơn &amp; trạng thái&#xa;• HTTPs REST dự phòng" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2C7A7B;strokeWidth=1.5;fontSize=11;fontColor=#234E52;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="896" y="236" width="194" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="cf" value="Cloudflare Workers&#xa;• Webhook SePay&#xa;• Đối soát VietQR" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#C05621;strokeWidth=1.5;fontSize=11;fontColor=#7B341E;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="896" y="354" width="194" height="78" as="geometry" />
+        </mxCell>
+
+        <!-- Zone 5: Mobile App -->
+        <mxCell id="z_app" value="ỨNG DỤNG ANDROID&#xa;(Compose MVVM)&#xa;─────────────────&#xa;• Khách hàng&#xa;• Shipper&#xa;• Admin&#xa;• AI YuNet+SFace / Gemini" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EBF8FF;strokeColor=#2B6CB0;strokeWidth=2;fontSize=11;fontStyle=1;fontColor=#1A365D;align=center;" vertex="1" parent="1">
+          <mxGeometry x="1164" y="182" width="170" height="178" as="geometry" />
+        </mxCell>
+
+        <!-- Inter-zone Edges -->
+        <mxCell id="e_rf" value="Sóng RF 4G" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#6B46C1;strokeWidth=2;endArrow=block;endFill=1;startArrow=block;startFill=1;fontSize=10;fontColor=#44337A;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="mod4g" target="bts">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="310" y="361" />
+              <mxPoint x="310" y="208" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_out" value="Chủ động đi ra" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#B7791F;strokeWidth=2;endArrow=block;endFill=1;startArrow=block;startFill=1;fontSize=10;fontColor=#744210;exitX=1;exitY=0.5;entryX=0;entryY=0.65;" edge="1" parent="1" source="cgnat" target="z_sec"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_m" value="MQTT :8883" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#2C7A7B;strokeWidth=2;endArrow=block;endFill=1;startArrow=block;startFill=1;fontSize=9.5;fontColor=#234E52;exitX=1;exitY=0.28;entryX=0;entryY=0.5;" edge="1" parent="1" source="z_sec" target="broker">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="845" y="232" />
+              <mxPoint x="845" y="164" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_h" value="HTTPs :443" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#2C7A7B;strokeWidth=1.8;dashed=1;endArrow=block;endFill=1;startArrow=block;startFill=1;fontSize=9.5;fontColor=#234E52;exitX=1;exitY=0.65;entryX=0;entryY=0.5;" edge="1" parent="1" source="z_sec" target="fb">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="845" y="298" />
+              <mxPoint x="845" y="284" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_cf_fb" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#C05621;strokeWidth=1.8;endArrow=block;endFill=1;" edge="1" parent="1" source="cf" target="fb"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_fb_app" value="SDK / FCM" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#2B6CB0;strokeWidth=2;endArrow=block;endFill=1;startArrow=block;startFill=1;fontSize=10;fontColor=#1A365D;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="fb" target="z_app"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- Footer -->
+        <mxCell id="footer" value="Vì sao ESP32 không mở web server nội bộ qua 4G? SIM di động thông thường nằm sau lớp CGNAT của nhà mạng (không có IP tĩnh công cộng), nên Cloud không thể chủ động gọi vào tủ. Thiết bị bắt buộc tự mở phiên đi ra bằng MQTT TLS giữ kết nối hoặc HTTPs gửi yêu cầu định kỳ." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F7FAFC;strokeColor=#CBD5E0;strokeWidth=1.2;fontSize=11;fontColor=#2D3748;align=center;" vertex="1" parent="1">
+          <mxGeometry x="28" y="482" width="1306" height="54" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

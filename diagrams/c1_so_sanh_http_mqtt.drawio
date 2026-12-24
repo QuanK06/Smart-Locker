@@ -1,0 +1,62 @@
+<mxfile host="app.diagrams.net" modified="2026-12-24T11:34:00.000Z" agent="Antigravity" version="24.7.17" type="device">
+  <diagram id="c1-so-sanh-http-mqtt" name="So sánh HTTP Polling và MQTT">
+    <mxGraphModel dx="1422" dy="820" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1320" pageHeight="540" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title -->
+        <mxCell id="title" value="HÌNH 1.9. ĐỐI CHIẾU CƠ CHẾ GIAO TIẾP HTTPs POLLING VÀ MQTT PUBLISH / SUBSCRIBE TRÊN MẠNG 4G" style="text;html=1;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontSize=15.5;fontStyle=1;fontColor=#1A365D;" vertex="1" parent="1">
+          <mxGeometry x="130" y="14" width="1060" height="32" as="geometry" />
+        </mxCell>
+
+        <!-- Panel A: HTTP Polling -->
+        <mxCell id="pa" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF5F5;strokeColor=#C53030;strokeWidth=1.8;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="30" y="60" width="1260" height="202" as="geometry" />
+        </mxCell>
+        <mxCell id="pa_hdr" value="A. MÔ HÌNH HTTPs REQUEST / RESPONSE (POLLING ĐỊNH KỲ)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#C53030;strokeColor=none;fontColor=#FFFFFF;fontSize=11.5;fontStyle=1;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="30" y="60" width="560" height="28" as="geometry" />
+        </mxCell>
+
+        <mxCell id="h_esp" value="ESP32 (4G Client)&#xa;Gửi GET lặp lại mỗi 2–5 giây&#xa;(Kèm HTTP header dài)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#C53030;strokeWidth=1.6;fontSize=11.5;fontColor=#1A202C;" vertex="1" parent="1">
+          <mxGeometry x="62" y="116" width="235" height="106" as="geometry" />
+        </mxCell>
+        <mxCell id="h_srv" value="Firebase REST API /&#xa;HTTPs Server (Cổng 443)&#xa;Không tự đẩy nếu Client không hỏi" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#C53030;strokeWidth=1.6;fontSize=11.5;fontColor=#1A202C;" vertex="1" parent="1">
+          <mxGeometry x="520" y="116" width="250" height="106" as="geometry" />
+        </mxCell>
+        <mxCell id="h_note" value="Hạn chế &amp; Phù hợp:&#xa;• Header lớn (~300–800 B/lượt) + tốn data SIM 4G&#xa;• Bắt tay TCP/TLS lại nếu không giữ Keep-Alive&#xa;• Độ trễ mở tủ phụ thuộc chu kỳ chờ T_poll&#xa;• Ưu điểm: dễ gỡ lỗi, xuyên proxy tốt, hợp đẩy log rời rạc" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FED7D7;strokeColor=#9B2C2C;strokeWidth=1.4;fontSize=11;fontColor=#742A2A;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="836" y="106" width="424" height="126" as="geometry" />
+        </mxCell>
+
+        <mxCell id="eh_req" value="GET /commands.json (lặp liên tục)" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#C53030;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=10;fontColor=#742A2A;exitX=1;exitY=0.3;entryX=0;entryY=0.3;" edge="1" parent="1" source="h_esp" target="h_srv"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="eh_res" value="200 OK {trống hoặc lệnh mở}" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#9B2C2C;strokeWidth=1.8;dashed=1;endArrow=block;endFill=1;fontSize=10;fontColor=#742A2A;exitX=0;exitY=0.7;entryX=1;entryY=0.7;" edge="1" parent="1" source="h_srv" target="h_esp"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- Panel B: MQTT Pub/Sub -->
+        <mxCell id="pb" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0FFF4;strokeColor=#2F855A;strokeWidth=1.8;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="30" y="290" width="1260" height="222" as="geometry" />
+        </mxCell>
+        <mxCell id="pb_hdr" value="B. MÔ HÌNH MQTT PUBLISH / SUBSCRIBE (GIỮ 1 PHIÊN TCP/TLS BỀN VỮNG)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#2F855A;strokeColor=none;fontColor=#FFFFFF;fontSize=11.5;fontStyle=1;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="30" y="290" width="620" height="28" as="geometry" />
+        </mxCell>
+
+        <mxCell id="m_esp" value="ESP32 (4G Client)&#xa;Giữ 1 kết nối TCP/TLS (:8883)&#xa;Sub: locker/01/cmd&#xa;Pub: locker/01/state" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2F855A;strokeWidth=1.6;fontSize=11;fontColor=#1A202C;" vertex="1" parent="1">
+          <mxGeometry x="62" y="346" width="235" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="m_brk" value="MQTT Broker (TLS)&#xa;Định tuyến theo Topic&#xa;Keep-Alive &amp; PINGREQ nhẹ&#xa;LWT báo offline khi rớt sóng" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#C6F6D5;strokeColor=#22543D;strokeWidth=1.8;fontSize=11;fontStyle=1;fontColor=#22543D;" vertex="1" parent="1">
+          <mxGeometry x="456" y="346" width="225" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="m_be" value="Backend / Ứng dụng&#xa;Pub: lệnh mở ngăn&#xa;Sub: trạng thái cửa &amp; ACK" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EBF8FF;strokeColor=#2B6CB0;strokeWidth=1.6;fontSize=11;fontColor=#1A365D;" vertex="1" parent="1">
+          <mxGeometry x="780" y="346" width="192" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="m_note" value="Ưu điểm &amp; Trade-off:&#xa;• Header tối thiểu 2 byte&#xa;• Đẩy lệnh gần tức thì&#xa;• Hỗ trợ QoS 1 &amp; LWT&#xa;• Đổi lại phải quản lý Broker&#xa;  &amp; xử lý reconnect khi NAT timeout" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2F855A;strokeWidth=1.4;fontSize=11;fontColor=#22543D;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="1008" y="338" width="252" height="138" as="geometry" />
+        </mxCell>
+
+        <mxCell id="em_cmd" value="Push cmd (QoS 1)" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#2F855A;strokeWidth=2;endArrow=block;endFill=1;fontSize=10;fontColor=#22543D;exitX=0;exitY=0.3;entryX=1;entryY=0.3;" edge="1" parent="1" source="m_brk" target="m_esp"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="em_st" value="Pub state / ACK" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#2C7A7B;strokeWidth=1.8;dashed=1;endArrow=block;endFill=1;fontSize=10;fontColor=#234E52;exitX=1;exitY=0.7;entryX=0;entryY=0.7;" edge="1" parent="1" source="m_esp" target="m_brk"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="em_be_in" value="Pub cmd" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#2B6CB0;strokeWidth=2;endArrow=block;endFill=1;fontSize=10;fontColor=#1A365D;exitX=0;exitY=0.3;entryX=1;entryY=0.3;" edge="1" parent="1" source="m_be" target="m_brk"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="em_be_out" value="Sub state" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#2B6CB0;strokeWidth=1.8;dashed=1;endArrow=block;endFill=1;fontSize=10;fontColor=#1A365D;exitX=1;exitY=0.7;entryX=0;entryY=0.7;" edge="1" parent="1" source="m_brk" target="m_be"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

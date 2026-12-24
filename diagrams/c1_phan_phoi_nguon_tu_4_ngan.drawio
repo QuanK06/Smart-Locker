@@ -1,0 +1,74 @@
+<mxfile host="app.diagrams.net" modified="2026-12-24T11:28:00.000Z" agent="Antigravity" version="24.7.17" type="device">
+  <diagram id="c1-phan-phoi-nguon" name="Phân phối nguồn 12V/5V tủ 4 ngăn">
+    <mxGraphModel dx="1422" dy="820" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1280" pageHeight="560" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title -->
+        <mxCell id="title" value="HÌNH 1.7. SƠ ĐỒ KHỐI PHÂN PHỐI NGUỒN TỔ ONG 12V / 5V CHO TỦ SMART LOCKER 4 NGĂN" style="text;html=1;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontSize=15.5;fontStyle=1;fontColor=#1A365D;" vertex="1" parent="1">
+          <mxGeometry x="160" y="14" width="960" height="32" as="geometry" />
+        </mxCell>
+
+        <!-- AC Input -->
+        <mxCell id="ac_in" value="NGUỒN LƯỚI AC&#xa;220V AC / 50 Hz&#xa;• MCB / Cầu chì bảo vệ&#xa;• Công tắc nguồn tổng" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EDF2F7;strokeColor=#4A5568;strokeWidth=1.8;fontSize=11.5;fontColor=#1A202C;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="34" y="212" width="175" height="114" as="geometry" />
+        </mxCell>
+
+        <!-- Switching PSU -->
+        <mxCell id="psu" value="NGUỒN TỔ ONG&#xa;12V / 5V DC&#xa;─────────────────&#xa;• Nhánh 12V DC (≥ 5A)&#xa;• Nhánh 5V DC (≥ 3A)&#xa;(Hoặc nguồn 12V +&#xa;mạch Buck 12V→5V/3A)&#xa;• Chống ngắn mạch" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF5F5;strokeColor=#C53030;strokeWidth=2.2;fontSize=11.5;fontStyle=1;fontColor=#742A2A;align=center;" vertex="1" parent="1">
+          <mxGeometry x="258" y="160" width="215" height="218" as="geometry" />
+        </mxCell>
+
+        <!-- Branch 1: 12V Power -->
+        <mxCell id="fuse12" value="BẢO VỆ &amp; LỌC 12V&#xa;• Cầu chì / PTC tự phục hồi&#xa;• Tụ hóa 470–1000µF&#xa;chống sụt áp khi rút chốt" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEFCBF;strokeColor=#B7791F;strokeWidth=1.6;fontSize=11;fontColor=#744210;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="545" y="76" width="210" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="rly_bus" value="THANH COM RELAY&#xa;Module Relay 4 kênh&#xa;(K1, K2, K3, K4)&#xa;Kích tuần tự từng ngăn" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFAF0;strokeColor=#C05621;strokeWidth=1.8;fontSize=11.5;fontColor=#7B341E;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="808" y="76" width="190" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="sol_4" value="4× KHÓA SOLENOID 12V&#xa;• Kèm 4× Diode 1N4007&#xa;• Tối đa 1 khóa hút/lúc&#xa;• Dòng đỉnh ~0.6–1.5A" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FED7D7;strokeColor=#9B2C2C;strokeWidth=2;fontSize=11;fontStyle=1;fontColor=#742A2A;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="1048" y="76" width="196" height="104" as="geometry" />
+        </mxCell>
+
+        <!-- Branch 2: 4G Module -->
+        <mxCell id="reg_4g" value="ỔN ÁP &amp; TỤ ĐỆM DÒNG ĐỈNH&#xa;• 5V hoặc 3.8–4.2V (tùy board 4G)&#xa;• Tụ 1000µF Low-ESR sát chân nguồn&#xa;(đáp ứng xung phát sóng ~2A)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FAF5FF;strokeColor=#6B46C1;strokeWidth=1.6;fontSize=11;fontColor=#44337A;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="545" y="218" width="275" height="102" as="geometry" />
+        </mxCell>
+        <mxCell id="mod_4g" value="MODULE 4G LTE + ĂNG-TEN NGOÀI TỦ&#xa;• Cấp riêng, không lấy từ chân 3.3V trên board ESP32&#xa;• Dây nguồn ngắn, tiết diện tối thiểu 20–22 AWG" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FAF5FF;strokeColor=#6B46C1;strokeWidth=1.8;fontSize=11.5;fontColor=#44337A;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="880" y="218" width="364" height="102" as="geometry" />
+        </mxCell>
+
+        <!-- Branch 3: Logic 5V / 3.3V -->
+        <mxCell id="reg_5v" value="NHÁNH 5V LOGIC SẠCH&#xa;• Tụ lọc 100µF + 100nF&#xa;• Cấp JD-VCC cuộn hút Relay&#xa;• Cấp chân VIN / 5V ESP32" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E6FFFA;strokeColor=#2C7A7B;strokeWidth=1.6;fontSize=11;fontColor=#234E52;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="545" y="356" width="225" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="esp_pwr" value="ESP32 DEVKIT&#xa;• LDO nội hạ 5V → 3.3V&#xa;• Chịu dòng ~80–240 mA&#xa;• Chân GPIO mức 3.3V" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1D4ED8;strokeWidth=1.8;fontSize=11.5;fontColor=#1E3A8A;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="822" y="356" width="190" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="aux_pwr" value="NGOẠI VI 3.3V&#xa;• 4× Công tắc cửa&#xa;• LED trạng thái&#xa;• Còi Buzzer (qua NPN)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E6FFFA;strokeColor=#2C7A7B;strokeWidth=1.6;fontSize=11;fontColor=#234E52;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="1062" y="356" width="182" height="104" as="geometry" />
+        </mxCell>
+
+        <!-- Edges -->
+        <mxCell id="e_ac" value="220V AC" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#4A5568;strokeWidth=2;endArrow=block;endFill=1;fontSize=10;fontColor=#2D3748;" edge="1" parent="1" source="ac_in" target="psu"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <mxCell id="e_b1" value="12V DC" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#9B2C2C;strokeWidth=2.2;endArrow=block;endFill=1;fontSize=10.5;fontStyle=1;fontColor=#742A2A;exitX=1;exitY=0.22;entryX=0;entryY=0.5;" edge="1" parent="1" source="psu" target="fuse12"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_b1_2" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#9B2C2C;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="fuse12" target="rly_bus"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_b1_3" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#9B2C2C;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="rly_bus" target="sol_4"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <mxCell id="e_b2" value="5V (nhánh RF)" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#6B46C1;strokeWidth=2;endArrow=block;endFill=1;fontSize=10;fontColor=#44337A;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="psu" target="reg_4g"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_b2_2" value="Nguồn riêng" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#6B46C1;strokeWidth=2;endArrow=block;endFill=1;fontSize=9.5;fontColor=#44337A;" edge="1" parent="1" source="reg_4g" target="mod_4g"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <mxCell id="e_b3" value="5V (nhánh Logic)" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#2C7A7B;strokeWidth=2;endArrow=block;endFill=1;fontSize=10;fontColor=#234E52;exitX=1;exitY=0.78;entryX=0;entryY=0.5;" edge="1" parent="1" source="psu" target="reg_5v"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_b3_2" value="VIN 5V" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#1D4ED8;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=9.5;fontColor=#1E3A8A;" edge="1" parent="1" source="reg_5v" target="esp_pwr"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_b3_3" value="3.3V" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#2C7A7B;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=9.5;fontColor=#234E52;" edge="1" parent="1" source="esp_pwr" target="aux_pwr"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- Footer -->
+        <mxCell id="footer" value="Nguyên tắc đi dây mass (Star Grounding): Đưa dây GND của Solenoid 12V, module 4G và ESP32 tụ về chung một điểm tại cọc âm của nguồn tổ ong. Cách này tránh dòng xả đột ngột của khóa điện từ chạy xuyên qua mạch cảm biến và đường UART." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F7FAFC;strokeColor=#CBD5E0;strokeWidth=1.2;fontSize=11;fontColor=#2D3748;align=center;" vertex="1" parent="1">
+          <mxGeometry x="34" y="492" width="1210" height="44" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

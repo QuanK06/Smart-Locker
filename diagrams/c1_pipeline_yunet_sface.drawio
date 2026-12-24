@@ -1,0 +1,120 @@
+<mxfile host="app.diagrams.net" agent="Antigravity" version="24.0.0">
+  <diagram id="c1_pipeline_yunet_sface" name="Pipeline YuNet SFace">
+    <mxGraphModel dx="1220" dy="680" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1280" pageHeight="620" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title -->
+        <mxCell id="title" value="PIPELINE PHÁT HIỆN VÀ XÁC THỰC KHUÔN MẶT YUNET + SFACE TRÊN ANDROID" style="text;html=1;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;fillColor=none;strokeColor=none;fontColor=#1a237e;" vertex="1" parent="1">
+          <mxGeometry x="120" y="20" width="1040" height="36" as="geometry" />
+        </mxCell>
+
+        <!-- Row 1: Detection & Alignment -->
+        <mxCell id="b1" value="&lt;b&gt;1. CameraX&lt;/b&gt;&lt;br/&gt;Khung hình RGB 2D&lt;br/&gt;(quay đúng hướng EXIF)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11.5;" vertex="1" parent="1">
+          <mxGeometry x="40" y="100" width="190" height="74" as="geometry" />
+        </mxCell>
+
+        <mxCell id="b2" value="&lt;b&gt;2. Tiền xử lý&lt;/b&gt;&lt;br/&gt;Resize giữ tỷ lệ,&lt;br/&gt;kiểm tra độ sáng &amp; nét" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11.5;" vertex="1" parent="1">
+          <mxGeometry x="280" y="100" width="190" height="74" as="geometry" />
+        </mxCell>
+
+        <mxCell id="b3" value="&lt;b&gt;3. YuNet (Detector)&lt;/b&gt;&lt;br/&gt;Xuất Bounding Box&lt;br/&gt;+ 5 điểm mốc (landmarks)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11.5;" vertex="1" parent="1">
+          <mxGeometry x="520" y="100" width="210" height="74" as="geometry" />
+        </mxCell>
+
+        <mxCell id="b4" value="&lt;b&gt;4. Căn chỉnh khuôn mặt&lt;/b&gt;&lt;br/&gt;Biến đổi đồng dạng&lt;br/&gt;(crop 112×112 px)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11.5;" vertex="1" parent="1">
+          <mxGeometry x="780" y="100" width="200" height="74" as="geometry" />
+        </mxCell>
+
+        <mxCell id="b5" value="&lt;b&gt;5. SFace (Recognizer)&lt;/b&gt;&lt;br/&gt;Trích xuất vector đặc trưng&lt;br/&gt;128 chiều + chuẩn hóa L2" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11.5;" vertex="1" parent="1">
+          <mxGeometry x="1030" y="100" width="210" height="74" as="geometry" />
+        </mxCell>
+
+        <!-- Arrows row 1 -->
+        <mxCell id="e1" value="" style="endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=2;" edge="1" parent="1" source="b1" target="b2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="" style="endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=2;" edge="1" parent="1" source="b2" target="b3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="1 mặt rõ nhất" style="endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=2;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="b3" target="b4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="" style="endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=2;" edge="1" parent="1" source="b4" target="b5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Rejection branch from YuNet -->
+        <mxCell id="rej1" value="Không thấy mặt / quá nhiều mặt /&lt;br/&gt;góc nghiêng lớn / quá tối → Nhắc chụp lại" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10.5;" vertex="1" parent="1">
+          <mxGeometry x="495" y="218" width="260" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="e_rej1" value="Không đạt lọc" style="endArrow=block;endFill=1;dashed=1;strokeColor=#b85450;strokeWidth=1.5;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="b3" target="rej1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Row 2: Stored embedding & Decision -->
+        <mxCell id="db_emb" value="&lt;b&gt;Vector đã đăng ký&lt;/b&gt;&lt;br/&gt;(face_embeddings trên Firebase&lt;br/&gt;hoặc cache mã hóa theo uid)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="760" y="340" width="230" height="90" as="geometry" />
+        </mxCell>
+
+        <mxCell id="b6" value="&lt;b&gt;6. So khớp Cosine Similarity&lt;/b&gt;&lt;br/&gt;cos(u, v) = (u · v) / (||u|| ||v||)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11.5;" vertex="1" parent="1">
+          <mxGeometry x="1030" y="350" width="210" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e5" value="v (128-D)" style="endArrow=block;endFill=1;strokeColor=#6a1b9a;strokeWidth=2;fontSize=10.5;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="b5" target="b6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="u (128-D)" style="endArrow=block;endFill=1;strokeColor=#2e7d32;strokeWidth=2;fontSize=10.5;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="db_emb" target="b6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Decision diamond -->
+        <mxCell id="dec" value="&lt;b&gt;score ≥ τ ?&lt;/b&gt;&lt;br/&gt;(ngưỡng thực nghiệm)" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="495" y="340" width="185" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="Điểm số" style="endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=2;fontSize=10.5;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1135" y="420" as="sourcePoint" />
+            <mxPoint x="1135" y="468" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7b" value="" style="endArrow=block;endFill=1;strokeColor=#333333;strokeWidth=2;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="588" y="468" />
+            </Array>
+            <mxPoint x="1135" y="468" as="sourcePoint" />
+            <mxPoint x="588" y="430" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Outcomes -->
+        <mxCell id="ok" value="&lt;b&gt;Xác thực đạt (PASS)&lt;/b&gt;&lt;br/&gt;Phát lệnh mở tủ ngắn hạn&lt;br/&gt;kèm ghi audit log" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="80" y="348" width="230" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="fail" value="&lt;b&gt;Không khớp (FAIL)&lt;/b&gt;&lt;br/&gt;Tăng bộ đếm thử sai (≤ 3 lần)&lt;br/&gt;Chuyển fallback PIN / xác thực lại" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="80" y="490" width="250" height="74" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_ok" value="Đúng (score ≥ τ)" style="endArrow=block;endFill=1;strokeColor=#2e7d32;strokeWidth=2;fontSize=10.5;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dec" target="ok">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_fail" value="Sai (score &lt; τ)" style="endArrow=block;endFill=1;strokeColor=#b85450;strokeWidth=2;fontSize=10.5;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="495" y="527" />
+            </Array>
+            <mxPoint x="495" y="385" as="sourcePoint" />
+            <mxPoint x="330" y="527" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Caveat note -->
+        <mxCell id="note" value="&lt;b&gt;Lưu ý giới hạn 2D:&lt;/b&gt; Pipeline RGB 2D không có cảm biến chiều sâu/IR nên không chống tuyệt đối ảnh in hoặc màn hình phát lại. Bắt buộc đi kèm phiên Firebase Auth hợp lệ và giới hạn số lần thử." style="shape=note;whiteSpace=wrap;html=1;size=14;fillColor=#fff9c4;strokeColor=#fbc02d;fontSize=10.5;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="450" y="505" width="760" height="60" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

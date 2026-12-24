@@ -1,0 +1,117 @@
+<mxfile host="app.diagrams.net" modified="2026-12-24T11:10:00.000Z" agent="Antigravity" version="24.7.17" type="device">
+  <diagram id="c1-so-do-khoi-esp32" name="Sơ đồ khối ESP32">
+    <mxGraphModel dx="1422" dy="820" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1360" pageHeight="730" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title -->
+        <mxCell id="title" value="HÌNH 1.4. SƠ ĐỒ KHỐI KIẾN TRÚC BÊN TRONG ESP32 VÀ GHÉP NỐI NGOẠI VI TỦ 4 NGĂN" style="text;html=1;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontSize=16;fontStyle=1;fontColor=#1A365D;" vertex="1" parent="1">
+          <mxGeometry x="210" y="14" width="940" height="32" as="geometry" />
+        </mxCell>
+
+        <!-- Central ESP32 Container -->
+        <mxCell id="esp_box" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0F4F8;strokeColor=#1E3A5F;strokeWidth=2.5;dashed=0;" vertex="1" parent="1">
+          <mxGeometry x="360" y="62" width="640" height="574" as="geometry" />
+        </mxCell>
+        <mxCell id="esp_hdr" value="VI ĐIỀU KHIỂN ESP32-WROOM-32 (SoC ESP32-D0WDQ6)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1E3A5F;strokeColor=none;fontColor=#FFFFFF;fontSize=13;fontStyle=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="360" y="62" width="640" height="38" as="geometry" />
+        </mxCell>
+
+        <!-- CPU Cores -->
+        <mxCell id="core0" value="Core 0 (PRO_CPU)&#xa;Xtensa LX6 @ 240 MHz | FPU&#xa;Giao thức mạng, Wi-Fi/BLE, MQTT" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1D4ED8;strokeWidth=1.6;fontSize=12;fontStyle=1;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="392" y="122" width="272" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="core1" value="Core 1 (APP_CPU)&#xa;Xtensa LX6 @ 240 MHz | FPU&#xa;Điều khiển Relay, Cảm biến, FSM" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1D4ED8;strokeWidth=1.6;fontSize=12;fontStyle=1;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="696" y="122" width="272" height="90" as="geometry" />
+        </mxCell>
+
+        <!-- Memory Row -->
+        <mxCell id="sram" value="SRAM nội 520 KB&#xa;Stack / Queue / Buffer" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E6FFFA;strokeColor=#2C7A7B;strokeWidth=1.4;fontSize=11.5;fontColor=#234E52;" vertex="1" parent="1">
+          <mxGeometry x="392" y="242" width="178" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="rom" value="ROM nội 448 KB&#xa;Bootloader &amp; Driver gốc" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E6FFFA;strokeColor=#2C7A7B;strokeWidth=1.4;fontSize=11.5;fontColor=#234E52;" vertex="1" parent="1">
+          <mxGeometry x="591" y="242" width="178" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="flash" value="Flash ngoài 4 MB (SPI)&#xa;Firmware, NVS, OTA" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E6FFFA;strokeColor=#2C7A7B;strokeWidth=1.4;fontSize=11.5;fontColor=#234E52;" vertex="1" parent="1">
+          <mxGeometry x="790" y="242" width="178" height="72" as="geometry" />
+        </mxCell>
+
+        <!-- Internal Bus -->
+        <mxCell id="bus" value="BUS HỆ THỐNG NỘI BỘ (AHB / APB / DMA MATRIX / GPIO MUX)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1A365D;strokeColor=none;fontColor=#FFFFFF;fontSize=11.5;fontStyle=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="392" y="346" width="576" height="36" as="geometry" />
+        </mxCell>
+
+        <!-- Internal Bus Links -->
+        <mxCell id="eb_c0" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#4A5568;strokeWidth=1.4;endArrow=none;startArrow=block;startFill=1;exitX=0.5;exitY=1;entryX=0.25;entryY=0;" edge="1" parent="1" source="core0" target="sram"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="eb_c1" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#4A5568;strokeWidth=1.4;endArrow=none;startArrow=block;startFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="core1" target="flash"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="eb_sram" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#2C7A7B;strokeWidth=1.4;endArrow=block;endFill=1;startArrow=block;startFill=1;" edge="1" parent="1" source="sram" target="bus"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="eb_rom" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#2C7A7B;strokeWidth=1.4;endArrow=block;endFill=1;startArrow=block;startFill=1;" edge="1" parent="1" source="rom" target="bus"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="eb_flash" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#2C7A7B;strokeWidth=1.4;endArrow=block;endFill=1;startArrow=block;startFill=1;" edge="1" parent="1" source="flash" target="bus"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- Peripherals Row -->
+        <mxCell id="rf" value="Khối RF 2.4 GHz&#xa;Wi-Fi 802.11 b/g/n&#xa;BLE 4.2 (Cấu hình/Debug)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FAF5FF;strokeColor=#6B46C1;strokeWidth=1.4;fontSize=11;fontColor=#44337A;" vertex="1" parent="1">
+          <mxGeometry x="392" y="416" width="178" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="gpio" value="Ma trận GPIO &amp; Ngắt&#xa;34 chân | Pull-up nội&#xa;Chống rung phần mềm" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFAF0;strokeColor=#C05621;strokeWidth=1.4;fontSize=11;fontColor=#7B341E;" vertex="1" parent="1">
+          <mxGeometry x="591" y="416" width="178" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="comm" value="Ngoại vi nối tiếp&#xa;3× UART | SPI | I2C&#xa;PWM (LEDC) | ADC 12-bit" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFAF0;strokeColor=#C05621;strokeWidth=1.4;fontSize=11;fontColor=#7B341E;" vertex="1" parent="1">
+          <mxGeometry x="790" y="416" width="178" height="84" as="geometry" />
+        </mxCell>
+
+        <mxCell id="eb_rf" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#6B46C1;strokeWidth=1.4;endArrow=block;endFill=1;startArrow=block;startFill=1;" edge="1" parent="1" source="bus" target="rf"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="eb_gpio" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#C05621;strokeWidth=1.4;endArrow=block;endFill=1;startArrow=block;startFill=1;" edge="1" parent="1" source="bus" target="gpio"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="eb_comm" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#C05621;strokeWidth=1.4;endArrow=block;endFill=1;startArrow=block;startFill=1;" edge="1" parent="1" source="bus" target="comm"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- Power & Security Row -->
+        <mxCell id="pwr_in" value="Quản lý nguồn &amp; Đồng hồ&#xa;Logic 3.3V | Brown-out Detector&#xa;Watchdog Timer | RTC | XTAL 40 MHz" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF5F5;strokeColor=#C53030;strokeWidth=1.4;fontSize=11;fontColor=#742A2A;" vertex="1" parent="1">
+          <mxGeometry x="392" y="530" width="272" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="sec" value="Bộ tăng tốc mật mã phần cứng&#xa;AES-256 | SHA-2 | RSA | RNG&#xa;Secure Boot &amp; Flash Encryption" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEFCBF;strokeColor=#B7791F;strokeWidth=1.4;fontSize=11;fontColor=#744210;" vertex="1" parent="1">
+          <mxGeometry x="696" y="530" width="272" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- EXTERNAL LEFT BLOCKS -->
+        <mxCell id="ext_pwr" value="NGUỒN TỔ ONG 12V / 5V&#xa;• Nhánh 5V → VIN / ổn áp 3.3V&#xa;• Nhánh 12V → Relay / Solenoid&#xa;• Chung GND tham chiếu cẩn trọng" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF5F5;strokeColor=#C53030;strokeWidth=2;fontSize=11.5;fontColor=#1A202C;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="26" y="96" width="250" height="114" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_sns" value="4 CÔNG TẮC HÀNH TRÌNH&#xa;(Cảm biến trạng thái cửa)&#xa;• Gắn tại ngàm cửa Ngăn 1..4&#xa;• Kéo trở nội INPUT_PULLUP&#xa;• Báo mức logic ĐÓNG / MỞ" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E6FFFA;strokeColor=#2C7A7B;strokeWidth=2;fontSize=11.5;fontColor=#1A202C;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="26" y="276" width="250" height="128" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_dbg" value="CHỈ BÁO &amp; GỠ LỖI TẠI CHỖ&#xa;• LED trạng thái nguồn / 4G&#xa;• Còi Buzzer báo cửa mở lâu&#xa;• Cổng USB-UART (nạp / log)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EDF2F7;strokeColor=#4A5568;strokeWidth=1.8;fontSize=11.5;fontColor=#1A202C;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="26" y="472" width="250" height="112" as="geometry" />
+        </mxCell>
+
+        <!-- EXTERNAL RIGHT BLOCKS -->
+        <mxCell id="ext_4g" value="MODULE 4G (LTE Cat-1 / 4)&#xa;• Giao tiếp UART (AT / PPP)&#xa;• Kết nối mạng di động độc lập&#xa;• HTTPs / MQTT TLS lên Cloud&#xa;• Tụ lọc &amp; nguồn nuôi dòng đỉnh" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FAF5FF;strokeColor=#6B46C1;strokeWidth=2;fontSize=11.5;fontColor=#1A202C;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="1084" y="102" width="250" height="132" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_rly" value="MODULE RELAY 4 KÊNH&#xa;• Cách ly quang (Optocoupler)&#xa;• Kích mở tuần tự từng ngăn&#xa;• Chống dội nhiễu về ESP32&#xa;• 4 ngõ điều khiển độc lập" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFAF0;strokeColor=#C05621;strokeWidth=2;fontSize=11.5;fontColor=#1A202C;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="1084" y="302" width="250" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_sol" value="4 KHÓA SOLENOID 12V&#xa;• Dạng Fail-Secure (khóa khi mất điện)&#xa;• Xung kích mở ngắn (300–500 ms)&#xa;• Diode dập xung ngược (Flyback)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FED7D7;strokeColor=#9B2C2C;strokeWidth=2;fontSize=11.5;fontColor=#742A2A;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="1084" y="492" width="250" height="114" as="geometry" />
+        </mxCell>
+
+        <!-- External Connections -->
+        <mxCell id="e_pwr_esp" value="5V DC / GND&#xa;(ổn áp 3.3V)" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#C53030;strokeWidth=2;endArrow=block;endFill=1;fontSize=10;fontColor=#9B2C2C;exitX=1;exitY=0.5;entryX=0;entryY=0.16;" edge="1" parent="1" source="ext_pwr" target="esp_box"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <mxCell id="e_sns_esp" value="4× GPIO Input" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#2C7A7B;strokeWidth=2;endArrow=block;endFill=1;fontSize=10;fontColor=#234E52;exitX=1;exitY=0.5;entryX=0;entryY=0.48;" edge="1" parent="1" source="ext_sns" target="esp_box"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <mxCell id="e_dbg_esp" value="UART0 / GPIO" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#4A5568;strokeWidth=1.8;endArrow=block;endFill=1;startArrow=block;startFill=1;fontSize=10;fontColor=#2D3748;exitX=1;exitY=0.5;entryX=0;entryY=0.81;" edge="1" parent="1" source="ext_dbg" target="esp_box"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <mxCell id="e_esp_4g" value="UART TX/RX" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#6B46C1;strokeWidth=2;endArrow=block;endFill=1;startArrow=block;startFill=1;fontSize=10;fontColor=#44337A;exitX=1;exitY=0.18;entryX=0;entryY=0.5;" edge="1" parent="1" source="esp_box" target="ext_4g"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <mxCell id="e_esp_rly" value="4× GPIO Output" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#C05621;strokeWidth=2;endArrow=block;endFill=1;fontSize=10;fontColor=#7B341E;exitX=1;exitY=0.52;entryX=0;entryY=0.5;" edge="1" parent="1" source="esp_box" target="ext_rly"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <mxCell id="e_rly_sol" value="Đóng/ngắt 12V DC" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#9B2C2C;strokeWidth=2;endArrow=block;endFill=1;fontSize=10;fontStyle=1;fontColor=#742A2A;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="ext_rly" target="ext_sol"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- Footer Note -->
+        <mxCell id="footer" value="Nguyên tắc an toàn thiết kế: Tách nhánh nguồn công suất 12V (Solenoid) khỏi nguồn logic 5V/3.3V (ESP32), ưu tiên kích xung mở từng ngăn tuần tự và tận dụng Watchdog Timer (WDT) + Brown-out Detector (BOD) để tự phục hồi khi sụt áp hoặc treo mạng." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EDF2F7;strokeColor=#A0AEC0;strokeWidth=1.2;fontSize=11;fontColor=#2D3748;align=center;" vertex="1" parent="1">
+          <mxGeometry x="26" y="660" width="1308" height="44" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

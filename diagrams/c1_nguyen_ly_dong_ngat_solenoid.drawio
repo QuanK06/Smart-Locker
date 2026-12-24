@@ -1,0 +1,92 @@
+<mxfile host="app.diagrams.net" modified="2026-12-24T11:28:00.000Z" agent="Antigravity" version="24.7.17" type="device">
+  <diagram id="c1-nguyen-ly-dong-ngat" name="Nguyên lý đóng ngắt Solenoid">
+    <mxGraphModel dx="1422" dy="820" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1360" pageHeight="660" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title -->
+        <mxCell id="title" value="HÌNH 1.6. SƠ ĐỒ KHỐI NGUYÊN LÝ ĐÓNG/NGẮT 1 KÊNH SOLENOID 12V, RELAY VÀ CÔNG TẮC HÀNH TRÌNH" style="text;html=1;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontSize=15.5;fontStyle=1;fontColor=#1A365D;" vertex="1" parent="1">
+          <mxGeometry x="140" y="14" width="1080" height="32" as="geometry" />
+        </mxCell>
+
+        <!-- Section A label -->
+        <mxCell id="lbl_a" value="A. ĐƯỜNG CHẤP HÀNH: KÍCH MỞ KHÓA ĐIỆN TỪ (LẶP LẠI CHO 4 NGĂN)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#C05621;strokeColor=none;fontColor=#FFFFFF;fontSize=11.5;fontStyle=1;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="40" y="56" width="520" height="28" as="geometry" />
+        </mxCell>
+
+        <!-- Actuation Row -->
+        <mxCell id="esp_out" value="ESP32 (Logic 3.3V)&#xa;GPIO Output (chân sạch)&#xa;• Bình thường: không kích&#xa;• Xung mở: 300–500 ms" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1D4ED8;strokeWidth=1.8;fontSize=11.5;fontColor=#1E3A8A;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="40" y="106" width="215" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="opto" value="KHỐI CÁCH LY QUANG&#xa;(Optocoupler PC817 / EL817)&#xa;• LED hồng ngoại + Phototransistor&#xa;• Ngăn xung áp cao về ESP32&#xa;• Tháo jumper để tách JD-VCC" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FAF5FF;strokeColor=#6B46C1;strokeWidth=1.8;fontSize=11.5;fontColor=#44337A;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="320" y="100" width="255" height="132" as="geometry" />
+        </mxCell>
+        <mxCell id="rly" value="MODULE RELAY (1/4 KÊNH)&#xa;• Transistor kích cuộn 5V&#xa;• Tiếp điểm COM – NO&#xa;• Định mức: 10A/250VAC&#xa;• Ngậm mạch khi có xung mở" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFAF0;strokeColor=#C05621;strokeWidth=1.8;fontSize=11.5;fontColor=#7B341E;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="645" y="100" width="245" height="132" as="geometry" />
+        </mxCell>
+        <mxCell id="sol" value="KHÓA SOLENOID 12V DC&#xa;(Loại Fail-Secure)&#xa;• Dòng đỉnh: ~0.6–1.5A&#xa;• Mất điện → giữ chốt khóa&#xa;• Có 12V → rút chốt mở cửa" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FED7D7;strokeColor=#9B2C2C;strokeWidth=2;fontSize=11.5;fontColor=#742A2A;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="965" y="100" width="250" height="132" as="geometry" />
+        </mxCell>
+        <mxCell id="note_key" value="Chốt cơ khí&#xa;Ngăn tủ k" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EDF2F7;strokeColor=#4A5568;strokeWidth=1.5;fontSize=11.5;fontStyle=1;fontColor=#2D3748;" vertex="1" parent="1">
+          <mxGeometry x="1245" y="128" width="85" height="76" as="geometry" />
+        </mxCell>
+
+        <!-- Power & Flyback Supporting Row -->
+        <mxCell id="pwr5" value="NGUỒN 5V DC (JD-VCC)&#xa;Nuôi cuộn hút Relay 5V&#xa;(Tách khỏi chân VCC 3.3V kích)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF5F5;strokeColor=#C53030;strokeWidth=1.5;fontSize=11;fontColor=#742A2A;" vertex="1" parent="1">
+          <mxGeometry x="320" y="276" width="255" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="pwr12" value="NGUỒN CÔNG SUẤT 12V DC&#xa;Cấp vào chân COM của Relay&#xa;(Từ nguồn tổ ong 12V/5V)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF5F5;strokeColor=#C53030;strokeWidth=1.5;fontSize=11;fontColor=#742A2A;" vertex="1" parent="1">
+          <mxGeometry x="645" y="276" width="245" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="flyback" value="DIODE DẬP XUNG NGƯỢC&#xa;(Flyback 1N4007 / SS14)&#xa;Mắc song song ngược cực cuộn dây" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEFCBF;strokeColor=#B7791F;strokeWidth=1.8;fontSize=11;fontStyle=1;fontColor=#744210;" vertex="1" parent="1">
+          <mxGeometry x="965" y="276" width="250" height="72" as="geometry" />
+        </mxCell>
+
+        <!-- Actuation Edges -->
+        <mxCell id="ea1" value="INx (3.3V)" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#1D4ED8;strokeWidth=2;endArrow=block;endFill=1;fontSize=10.5;fontColor=#1E3A8A;" edge="1" parent="1" source="esp_out" target="opto"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ea2" value="Tín hiệu&#xa;cách ly" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#6B46C1;strokeWidth=2;endArrow=block;endFill=1;fontSize=10;fontColor=#44337A;" edge="1" parent="1" source="opto" target="rly"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ea3" value="NO → +12V" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#9B2C2C;strokeWidth=2;endArrow=block;endFill=1;fontSize=10.5;fontStyle=1;fontColor=#742A2A;" edge="1" parent="1" source="rly" target="sol"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ea4" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#4A5568;strokeWidth=1.8;endArrow=block;endFill=1;" edge="1" parent="1" source="sol" target="note_key"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <mxCell id="ep1" value="JD-VCC 5V" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#C53030;strokeWidth=1.6;endArrow=block;endFill=1;fontSize=10;fontColor=#9B2C2C;" edge="1" parent="1" source="pwr5" target="opto"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ep2" value="+12V → COM" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#C53030;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=10;fontColor=#9B2C2C;" edge="1" parent="1" source="pwr12" target="rly"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ep3" value="Song song&#xa;ngược cực" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#B7791F;strokeWidth=1.8;endArrow=block;endFill=1;startArrow=block;startFill=1;fontSize=10;fontColor=#744210;" edge="1" parent="1" source="flyback" target="sol"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- Divider -->
+        <mxCell id="div" value="" style="line;strokeWidth=1.5;strokeColor=#CBD5E0;dashed=1;html=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="378" width="1290" height="8" as="geometry" />
+        </mxCell>
+
+        <!-- Section B label -->
+        <mxCell id="lbl_b" value="B. ĐƯỜNG PHẢN HỒI: GIÁM SÁT TRẠNG THÁI ĐÓNG / MỞ CỬA" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#2C7A7B;strokeColor=none;fontColor=#FFFFFF;fontSize=11.5;fontStyle=1;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="40" y="398" width="480" height="28" as="geometry" />
+        </mxCell>
+
+        <!-- Feedback Row (Right to Left) -->
+        <mxCell id="esp_in" value="ESP32 (GPIO Input)&#xa;• Đọc mức LOW / HIGH&#xa;• Phát hiện cạnh lên/xuống&#xa;• Đẩy Queue_DoorEvent" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1D4ED8;strokeWidth=1.8;fontSize=11.5;fontColor=#1E3A8A;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="40" y="446" width="215" height="118" as="geometry" />
+        </mxCell>
+        <mxCell id="filter" value="KÉO TRỞ &amp; LỌC RUNG&#xa;• Pull-up 10kΩ lên 3.3V&#xa;• Tụ lọc RC 100nF (nếu dây dài)&#xa;• Debounce phần mềm 20–50 ms" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEFCBF;strokeColor=#B7791F;strokeWidth=1.6;fontSize=11.5;fontColor=#744210;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="320" y="446" width="255" height="118" as="geometry" />
+        </mxCell>
+        <mxCell id="sw" value="CÔNG TẮC HÀNH TRÌNH&#xa;(Micro Switch KW11 / Cần gạt)&#xa;• Chân COM nối GND&#xa;• Chọn NO hoặc NC phù hợp&#xa;• Chịu va đập cơ học tốt" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E6FFFA;strokeColor=#2C7A7B;strokeWidth=1.8;fontSize=11.5;fontColor=#234E52;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="645" y="446" width="245" height="118" as="geometry" />
+        </mxCell>
+        <mxCell id="door" value="CÁNH TỦ &amp; NGÀM KHÓA&#xa;• Cửa đóng khít → ép cần gạt&#xa;• Cửa hé / mở → nhả cần gạt&#xa;• Căn sát điểm ăn ngàm chốt" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EDF2F7;strokeColor=#4A5568;strokeWidth=1.6;fontSize=11.5;fontColor=#2D3748;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="965" y="446" width="250" height="118" as="geometry" />
+        </mxCell>
+
+        <!-- Feedback Edges -->
+        <mxCell id="ef1" value="Tác động&#xa;cơ học" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#4A5568;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=10;fontColor=#2D3748;" edge="1" parent="1" source="door" target="sw"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ef2" value="Đóng/hở&#xa;về GND" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#2C7A7B;strokeWidth=2;endArrow=block;endFill=1;fontSize=10;fontColor=#234E52;" edge="1" parent="1" source="sw" target="filter"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ef3" value="Logic 3.3V&#xa;ổn định" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#1D4ED8;strokeWidth=2;endArrow=block;endFill=1;fontSize=10;fontColor=#1E3A8A;" edge="1" parent="1" source="filter" target="esp_in"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- Footer -->
+        <mxCell id="footer" value="Chú ý mạch thực tế: Module Relay giá rẻ thường kích mức thấp (Active-LOW). Phải kiểm tra trạng thái mặc định lúc ESP32 khởi động để tránh nháy mở chốt, và lắp diode 1N4007 sát hai đầu cuộn dây Solenoid nhằm triệt tiêu gai điện áp cảm ứng." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F7FAFC;strokeColor=#CBD5E0;strokeWidth=1.2;fontSize=11;fontColor=#2D3748;align=center;" vertex="1" parent="1">
+          <mxGeometry x="40" y="592" width="1290" height="44" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
