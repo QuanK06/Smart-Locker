@@ -1,0 +1,87 @@
+<mxfile host="app.diagrams.net" modified="2026-12-25T00:00:00.000Z" agent="Antigravity" version="24.7.17" type="device">
+  <diagram id="c1-thanh-toan-vietqr-sepay" name="Luồng thanh toán VietQR SePay Cloudflare Worker">
+    <mxGraphModel dx="1180" dy="680" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1160" pageHeight="660" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="title" value="LUỒNG ĐỐI SOÁT THANH TOÁN VIETQR — SEPAY — CLOUDFLARE WORKERS — FIREBASE" style="text;html=1;strokeColor=none;fillColor=#F1F5F9;align=center;verticalAlign=middle;rounded=1;fontSize=14.5;fontStyle=1;fontColor=#0F172A;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1080" height="44" as="geometry" />
+        </mxCell>
+
+        <!-- Step boxes row 1 -->
+        <mxCell id="s1" value="1. Android App&#10;Tạo đơn PENDING_PAYMENT&#10;Hiển thị mã VietQR động&#10;(Mã: SL&lt;orderId&gt;)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1D4ED8;strokeWidth=1.5;fontSize=11;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="40" y="110" width="225" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="s2" value="2. Khách hàng &amp; App Ngân hàng&#10;Quét VietQR &amp; chuyển khoản&#10;(Napas 24/7)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#64748B;strokeWidth=1.5;fontSize=11;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="325" y="110" width="225" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="s3" value="3. Cổng SePay&#10;Bắt biến động số dư tài khoản&#10;Gửi Webhook HTTPS POST" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EDE9FE;strokeColor=#6D28D9;strokeWidth=1.5;fontSize=11;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="610" y="110" width="225" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="s4" value="4. Cloudflare Workers&#10;Kiểm tra API Key / HMAC&#10;Parse mã đơn &amp; số tiền" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E0F2FE;strokeColor=#0284C7;strokeWidth=2;fontSize=11;fontStyle=1;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="895" y="110" width="225" height="95" as="geometry" />
+        </mxCell>
+
+        <!-- Decision box -->
+        <mxCell id="dec" value="Hợp lệ?&#10;(Chữ ký + Chưa xử lý&#10;+ Đúng số tiền &amp; mã)" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#B45309;strokeWidth=1.5;fontSize=11;fontStyle=1;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="890" y="260" width="235" height="105" as="geometry" />
+        </mxCell>
+
+        <!-- Valid & Invalid branches -->
+        <mxCell id="ok_db" value="5a. Ghi Firestore / RTDB&#10;payments/{txId} (Idempotency)&#10;orders/{orderId} → PAID&#10;Phát thông báo FCM" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#15803D;strokeWidth=1.5;fontSize=11;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="560" y="265" width="260" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="err_db" value="5b. Ghi payment_exceptions&#10;Trạng thái: MISMATCH / DUPLICATE&#10;Không mở tủ; báo Admin tra soát" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#B91C1C;strokeWidth=1.5;fontSize=11;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="895" y="420" width="225" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Unlock -->
+        <mxCell id="esp" value="6. Tủ 4 ngăn (ESP32 + 4G)&#10;Nhận lệnh mở ngăn hợp lệ&#10;Kích Solenoid 12V &amp; chờ cửa đóng" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#15803D;strokeWidth=1.5;fontSize=11;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="250" y="265" width="240" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="resp200" value="Phản hồi HTTP 200 OK cho SePay&#10;(Tránh SePay gửi lại lặp vô hạn&#10;sau khi đã ghi nhận hợp lệ hoặc log lỗi)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#64748B;fontSize=10.5;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="40" y="420" width="450" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Edges -->
+        <mxCell id="e1" value="Quét QR" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1D4ED8;strokeWidth=1.5;fontSize=10;fontFamily=Times New Roman;" edge="1" parent="1" source="s1" target="s2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="Biến động" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#64748B;strokeWidth=1.5;fontSize=10;fontFamily=Times New Roman;" edge="1" parent="1" source="s2" target="s3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="POST JSON" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#6D28D9;strokeWidth=1.5;fontSize=10;fontFamily=Times New Roman;" edge="1" parent="1" source="s3" target="s4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0284C7;strokeWidth=1.5;" edge="1" parent="1" source="s4" target="dec">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5a" value="Đúng &amp; mới" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#15803D;strokeWidth=1.5;fontSize=10;fontFamily=Times New Roman;" edge="1" parent="1" source="dec" target="ok_db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5b" value="Sai lệch / trùng" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#B91C1C;strokeWidth=1.5;fontSize=10;fontFamily=Times New Roman;" edge="1" parent="1" source="dec" target="err_db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="Cấp quyền mở" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#15803D;strokeWidth=1.5;fontSize=10;fontFamily=Times New Roman;" edge="1" parent="1" source="ok_db" target="esp">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="Notify UI" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0284C7;dashed=1;fontSize=10;fontFamily=Times New Roman;" edge="1" parent="1" source="ok_db" target="s1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="690" y="230" />
+              <mxPoint x="152" y="230" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" value="Sau khi log / cập nhật" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#64748B;dashed=1;fontSize=10;fontFamily=Times New Roman;" edge="1" parent="1" source="err_db" target="resp200">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="cap" value="Hình 1.6. Quy trình thanh toán tự động VietQR qua webhook SePay và đối soát trên Cloudflare Workers" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=11;fontStyle=2;fontColor=#334155;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="40" y="535" width="1080" height="26" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

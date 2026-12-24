@@ -1,0 +1,118 @@
+<mxfile host="app.diagrams.net" modified="2026-12-25T00:00:00.000Z" agent="Antigravity" version="24.7.17" type="device">
+  <diagram id="c1-khoi-chap-hanh-nguon" name="Khối chấp hành và nguồn 12V/5V">
+    <mxGraphModel dx="1180" dy="680" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1160" pageHeight="660" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="title" value="SƠ ĐỒ KHỐI NGUỒN TỔ ONG 12V/5V, RELAY 4 KÊNH, SOLENOID 12V VÀ CẢM BIẾN CỬA" style="text;html=1;strokeColor=none;fillColor=#F1F5F9;align=center;verticalAlign=middle;rounded=1;fontSize=14.5;fontStyle=1;fontColor=#0F172A;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1080" height="44" as="geometry" />
+        </mxCell>
+
+        <!-- Power Block -->
+        <mxCell id="ac" value="Nguồn AC&#10;220V / 50Hz" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#B91C1C;strokeWidth=1.5;fontSize=11.5;fontStyle=1;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="40" y="130" width="125" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="psu" value="Nguồn tổ ong&#10;12V DC / 5A&#10;(Có cách ly AC/DC)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#B45309;strokeWidth=1.5;fontSize=11.5;fontStyle=1;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="210" y="120" width="160" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="buck" value="Mạch hạ áp DC-DC&#10;(Buck LM2596 / tương đương)&#10;12V → 5V / 3A" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E0F2FE;strokeColor=#0284C7;strokeWidth=1.5;fontSize=11;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="210" y="280" width="160" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="cap_note" value="Tụ lọc decoupling&#10;1000µF + 100nF&#10;(Giảm sụt áp tức thời)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#64748B;fontSize=10.5;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="210" y="420" width="160" height="75" as="geometry" />
+        </mxCell>
+
+        <!-- Control Block -->
+        <mxCell id="esp" value="ESP32&#10;(Logic 3.3V)&#10;4 GPIO Out / 4 GPIO In" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#15803D;strokeWidth=1.5;fontSize=11.5;fontStyle=1;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="440" y="280" width="175" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="mod4g" value="Module 4G LTE&#10;(Cần dòng đỉnh 2A)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1D4ED8;strokeWidth=1.5;fontSize=11;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="440" y="420" width="175" height="75" as="geometry" />
+        </mxCell>
+
+        <!-- Relay Block -->
+        <mxCell id="relay" value="Module Relay 4 kênh&#10;(Cách ly quang Opto PC817)&#10;Cuộn hút 5V — Tiếp điểm NO/COM" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7ED;strokeColor=#C2410C;strokeWidth=1.5;fontSize=11.5;fontStyle=1;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="680" y="120" width="200" height="100" as="geometry" />
+        </mxCell>
+
+        <!-- Actuators & Protection -->
+        <mxCell id="diode" value="4x Diode Flyback&#10;(1N4007 mắc song song ngược)&#10;Dập xung ngược cảm ứng" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EDE9FE;strokeColor=#6D28D9;strokeWidth=1.5;fontSize=10.5;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="680" y="260" width="200" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="sol1" value="Solenoid 12V — Ngăn 1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#B91C1C;fontSize=11;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="940" y="95" width="180" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="sol2" value="Solenoid 12V — Ngăn 2" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#B91C1C;fontSize=11;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="940" y="143" width="180" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="sol3" value="Solenoid 12V — Ngăn 3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#B91C1C;fontSize=11;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="940" y="191" width="180" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="sol4" value="Solenoid 12V — Ngăn 4" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#B91C1C;fontSize=11;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="940" y="239" width="180" height="38" as="geometry" />
+        </mxCell>
+
+        <!-- Limit Switches -->
+        <mxCell id="sw_grp" value="4x Công tắc hành trình cửa&#10;(Tiếp điểm NO/NC về GND)&#10;Mắc điện trở kéo lên 3.3V" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#15803D;strokeWidth=1.5;fontSize=11;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="920" y="340" width="200" height="90" as="geometry" />
+        </mxCell>
+
+        <!-- Note -->
+        <mxCell id="note" value="Lưu ý chống nhiễu: Dây nguồn công suất 12V đi tới Solenoid cần tách biệt đường dây với tín hiệu cảm biến cửa. Mass (GND) nối theo hình sao (star-ground) tại đầu ra nguồn tổ ong để tránh sụt áp trên dây chung làm reset ESP32." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#94A3B8;fontSize=11;align=left;spacingLeft=14;spacingRight=14;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="40" y="530" width="1080" height="52" as="geometry" />
+        </mxCell>
+
+        <!-- Edges -->
+        <mxCell id="e_ac" value="220VAC" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#B91C1C;strokeWidth=2;fontSize=10;fontFamily=Times New Roman;" edge="1" parent="1" source="ac" target="psu">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_12_buck" value="12V DC" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#B45309;strokeWidth=2;fontSize=10;fontFamily=Times New Roman;" edge="1" parent="1" source="psu" target="buck">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_12_rel" value="12V DC (COM Relay)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#B45309;strokeWidth=2;fontSize=10;fontFamily=Times New Roman;" edge="1" parent="1" source="psu" target="relay">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_5_esp" value="5V DC" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0284C7;strokeWidth=1.5;fontSize=10;fontFamily=Times New Roman;" edge="1" parent="1" source="buck" target="esp">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_5_4g" value="5V / 2A peak" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0284C7;strokeWidth=1.5;fontSize=10;fontFamily=Times New Roman;" edge="1" parent="1" source="buck" target="mod4g">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="405" y="340" />
+              <mxPoint x="405" y="457" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_5_rel" value="5V (JD-VCC)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0284C7;strokeWidth=1.5;dashed=1;fontSize=10;fontFamily=Times New Roman;" edge="1" parent="1" source="buck" target="relay">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="405" y="295" />
+              <mxPoint x="405" y="195" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_esp_rel" value="4x GPIO 3.3V" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#C2410C;strokeWidth=1.5;fontSize=10;fontFamily=Times New Roman;" edge="1" parent="1" source="esp" target="relay">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_rel_sol" value="12V xung" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#B91C1C;strokeWidth=1.5;fontSize=10;fontFamily=Times New Roman;" edge="1" parent="1" source="relay" target="sol2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_diode_sol" value="Bảo vệ ngược áp" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#6D28D9;dashed=1;fontSize=9.5;fontFamily=Times New Roman;" edge="1" parent="1" source="diode" target="sol4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_sw_esp" value="4x Digital In (3.3V)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#15803D;strokeWidth=1.5;fontSize=10;fontFamily=Times New Roman;" edge="1" parent="1" source="sw_grp" target="esp">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="528" y="385" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="cap" value="Hình 1.4. Sơ đồ khối cấp nguồn, cách ly quang và bảo vệ chống xung ngược cho 4 khóa Solenoid 12V" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=11;fontStyle=2;fontColor=#334155;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="40" y="600" width="1080" height="26" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

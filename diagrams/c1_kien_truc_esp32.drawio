@@ -1,0 +1,94 @@
+<mxfile host="app.diagrams.net" modified="2026-12-25T00:00:00.000Z" agent="Antigravity" version="24.7.17" type="device">
+  <diagram id="c1-kien-truc-esp32" name="Kiến trúc ESP32 trong Smart Locker">
+    <mxGraphModel dx="1180" dy="680" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1160" pageHeight="660" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="title" value="KIẾN TRÚC PHẦN CỨNG VÀ PHÂN TÁC VỤ FREERTOS TRÊN ESP32" style="text;html=1;strokeColor=none;fillColor=#F1F5F9;align=center;verticalAlign=middle;rounded=1;fontSize=15;fontStyle=1;fontColor=#0F172A;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1080" height="44" as="geometry" />
+        </mxCell>
+
+        <!-- MCU Outer Box -->
+        <mxCell id="mcu_box" value="Vi điều khiển ESP32 (Xtensa LX6 Dual-Core, 240 MHz, 3.3V Logic)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#0F172A;strokeWidth=2;verticalAlign=top;spacingTop=10;fontSize=12.5;fontStyle=1;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="250" y="95" width="660" height="400" as="geometry" />
+        </mxCell>
+
+        <!-- Core 0 -->
+        <mxCell id="core0" value="Core 0 — PRO_CPU (Truyền thông &amp; Mạng)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1D4ED8;strokeWidth=1.5;verticalAlign=top;spacingTop=8;fontSize=11.5;fontStyle=1;fontColor=#1E3A8A;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="280" y="140" width="280" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="c0_t1" value="Task 4G / AT Command&#10;(Quản lý PDP context, reconnect)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#3B82F6;fontSize=10.5;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="300" y="180" width="240" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="c0_t2" value="Task MQTT / HTTPs Client&#10;(Subscribe lệnh, publish heartbeat)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#3B82F6;fontSize=10.5;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="300" y="245" width="240" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- Core 1 -->
+        <mxCell id="core1" value="Core 1 — APP_CPU (Điều khiển &amp; Cảm biến)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#15803D;strokeWidth=1.5;verticalAlign=top;spacingTop=8;fontSize=11.5;fontStyle=1;fontColor=#14532D;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="600" y="140" width="280" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="c1_t1" value="Task Điều khiển Relay / Solenoid&#10;(Xung 300–800 ms, khóa liên động ≤ 2 chốt)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#22C55E;fontSize=10.5;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="620" y="180" width="240" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="c1_t2" value="Task Quét cảm biến &amp; Debounce&#10;(Đọc 4 công tắc hành trình, báo đổi trạng thái)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#22C55E;fontSize=10.5;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="620" y="245" width="240" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- Shared Memory / Queue / Watchdog -->
+        <mxCell id="queue_box" value="FreeRTOS Queue (CommandQueue / EventQueue) — Giao tiếp an toàn giữa 2 nhân" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#B45309;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#78350F;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="280" y="355" width="600" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="nvs_box" value="Bộ nhớ Flash / NVS&#10;(Device ID, topic, last commandId)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#64748B;fontSize=10.5;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="280" y="420" width="185" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="wdt_box" value="Hardware Watchdog (TWDT)&#10;(Tự reset nếu task treo)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#B91C1C;fontSize=10.5;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="488" y="420" width="185" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="log_box" value="UART0 Debug &amp; Status LED&#10;(Báo trạng thái mạng / lỗi)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#64748B;fontSize=10.5;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="695" y="420" width="185" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- External Peripherals -->
+        <mxCell id="ext_4g" value="Module 4G LTE&#10;(SIMCOM A7680C / tương đương)&#10;UART2 (TX/RX)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1D4ED8;strokeWidth=1.5;fontSize=11;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="40" y="180" width="165" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_pwr" value="Nguồn 5V DC&#10;(Từ mạch hạ áp 12V→5V)&#10;Lọc tụ decoupling" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#B91C1C;strokeWidth=1.5;fontSize=11;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="40" y="340" width="165" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ext_relay" value="Module Relay 4 kênh&#10;(Opto cách ly, Active LOW)&#10;4 chân GPIO Output" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#B91C1C;strokeWidth=1.5;fontSize=11;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="955" y="165" width="165" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_sw" value="4x Công tắc hành trình&#10;(Cảm biến cửa tủ)&#10;4 chân INPUT_PULLUP" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#15803D;strokeWidth=1.5;fontSize=11;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="955" y="285" width="165" height="85" as="geometry" />
+        </mxCell>
+
+        <!-- Edges -->
+        <mxCell id="e_4g" value="UART2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=classic;endArrow=classic;strokeColor=#1D4ED8;strokeWidth=1.5;fontSize=10;fontFamily=Times New Roman;" edge="1" parent="1" source="ext_4g" target="c0_t1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_pwr" value="5V/GND" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#B91C1C;strokeWidth=1.5;fontSize=10;fontFamily=Times New Roman;" edge="1" parent="1" source="ext_pwr" target="mcu_box">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_rel" value="GPIO" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#B91C1C;strokeWidth=1.5;fontSize=10;fontFamily=Times New Roman;" edge="1" parent="1" source="c1_t1" target="ext_relay">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_sw" value="GPIO" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#15803D;strokeWidth=1.5;fontSize=10;fontFamily=Times New Roman;" edge="1" parent="1" source="ext_sw" target="c1_t2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c0_q" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=classic;endArrow=classic;strokeColor=#B45309;" edge="1" parent="1" source="core0" target="queue_box">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c1_q" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=classic;endArrow=classic;strokeColor=#B45309;" edge="1" parent="1" source="core1" target="queue_box">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="cap" value="Hình 1.3. Kiến trúc phần cứng và phân bổ tác vụ FreeRTOS hai nhân trên ESP32 cho tủ Smart Locker" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=11;fontStyle=2;fontColor=#334155;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="40" y="530" width="1080" height="26" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
