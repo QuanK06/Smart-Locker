@@ -1,0 +1,141 @@
+<mxfile host="app.diagrams.net" agent="Antigravity">
+  <diagram id="c1-phan-loai-smart-locker" name="Phân loại Smart Locker">
+    <mxGraphModel dx="1226" dy="724" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1280" pageHeight="720" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=0;strokeColor=none;fillColor=none;fontSize=16;fontStyle=1;fontColor=#1A365D;" value="HÌNH 1.1. SƠ ĐỒ PHÂN LOẠI HỆ THỐNG TỦ THÔNG MINH (SMART LOCKER)" vertex="1">
+          <mxGeometry height="32" width="800" x="240" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="root_sl" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1E3A5F;strokeColor=#0F243E;strokeWidth=2;fontColor=#FFFFFF;fontSize=14;fontStyle=1;shadow=1;" value="HỆ THỐNG TỦ THÔNG MINH (SMART LOCKER)" vertex="1">
+          <mxGeometry height="60" width="460" x="410" y="64" as="geometry" />
+        </mxCell>
+        <mxCell id="cat1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#2B6CB0;strokeColor=#1A4971;strokeWidth=1.5;fontColor=#FFFFFF;fontSize=13;fontStyle=1;" value="1. Theo mô hình nghiệp vụ" vertex="1">
+          <mxGeometry height="56" width="276" x="40" y="176" as="geometry" />
+        </mxCell>
+        <mxCell id="cat2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#2C7A7B;strokeColor=#1D4F50;strokeWidth=1.5;fontColor=#FFFFFF;fontSize=13;fontStyle=1;" value="2. Theo phương thức kết nối" vertex="1">
+          <mxGeometry height="56" width="276" x="344" y="176" as="geometry" />
+        </mxCell>
+        <mxCell id="cat3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#6B46C1;strokeColor=#44337A;strokeWidth=1.5;fontColor=#FFFFFF;fontSize=13;fontStyle=1;" value="3. Theo cơ chế xác thực" vertex="1">
+          <mxGeometry height="56" width="276" x="648" y="176" as="geometry" />
+        </mxCell>
+        <mxCell id="cat4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#C05621;strokeColor=#7B341E;strokeWidth=1.5;fontColor=#FFFFFF;fontSize=13;fontStyle=1;" value="4. Theo môi trường lắp đặt" vertex="1">
+          <mxGeometry height="56" width="276" x="952" y="176" as="geometry" />
+        </mxCell>
+        <mxCell id="e_r_c1" edge="1" parent="1" source="root_sl" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1E3A5F;strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="cat1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="640" y="150" />
+              <mxPoint x="178" y="150" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_r_c2" edge="1" parent="1" source="root_sl" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1E3A5F;strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="cat2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="640" y="150" />
+              <mxPoint x="482" y="150" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_r_c3" edge="1" parent="1" source="root_sl" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1E3A5F;strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="cat3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="640" y="150" />
+              <mxPoint x="786" y="150" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_r_c4" edge="1" parent="1" source="root_sl" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1E3A5F;strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="cat4">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="640" y="150" />
+              <mxPoint x="1090" y="150" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n1_1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EBF8FF;strokeColor=#2B6CB0;strokeWidth=1.2;fontSize=12;fontColor=#1A202C;" value="Tủ giao nhận hàng (B2C / C2C)&#xa;Shipper giao – Khách nhận" vertex="1">
+          <mxGeometry height="62" width="246" x="70" y="264" as="geometry" />
+        </mxCell>
+        <mxCell id="n1_2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EBF8FF;strokeColor=#2B6CB0;strokeWidth=1.2;fontSize=12;fontColor=#1A202C;" value="Tủ gửi đồ thuê ngăn&#xa;Khách tự gửi &amp; trả phí theo giờ" vertex="1">
+          <mxGeometry height="62" width="246" x="70" y="346" as="geometry" />
+        </mxCell>
+        <mxCell id="n1_3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEFCBF;strokeColor=#B7791F;strokeWidth=2.5;fontSize=12;fontStyle=1;fontColor=#744210;" value="Tủ lai đa nghiệp vụ (Hybrid)&#xa;[★ Đề tài lựa chọn]" vertex="1">
+          <mxGeometry height="66" width="246" x="70" y="428" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c1_1" edge="1" parent="1" source="cat1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#2B6CB0;strokeWidth=1.5;exitX=0.06;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="n1_1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c1_2" edge="1" parent="1" source="cat1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#2B6CB0;strokeWidth=1.5;exitX=0.06;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="n1_2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c1_3" edge="1" parent="1" source="cat1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#B7791F;strokeWidth=2;exitX=0.06;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="n1_3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n2_1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E6FFFA;strokeColor=#2C7A7B;strokeWidth=1.2;fontSize=12;fontColor=#1A202C;" value="Cục bộ (Offline / Standalone)&#xa;Không đồng bộ dữ liệu từ xa" vertex="1">
+          <mxGeometry height="62" width="246" x="374" y="264" as="geometry" />
+        </mxCell>
+        <mxCell id="n2_2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E6FFFA;strokeColor=#2C7A7B;strokeWidth=1.2;fontSize=12;fontColor=#1A202C;" value="LAN / Wi-Fi cố định&#xa;Phụ thuộc hạ tầng mạng tại chỗ" vertex="1">
+          <mxGeometry height="62" width="246" x="374" y="346" as="geometry" />
+        </mxCell>
+        <mxCell id="n2_3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEFCBF;strokeColor=#B7791F;strokeWidth=2.5;fontSize=12;fontStyle=1;fontColor=#744210;" value="Di động độc lập (4G / LTE)&#xa;[★ Đề tài lựa chọn]" vertex="1">
+          <mxGeometry height="66" width="246" x="374" y="428" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c2_1" edge="1" parent="1" source="cat2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#2C7A7B;strokeWidth=1.5;exitX=0.06;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="n2_1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c2_2" edge="1" parent="1" source="cat2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#2C7A7B;strokeWidth=1.5;exitX=0.06;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="n2_2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c2_3" edge="1" parent="1" source="cat2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#B7791F;strokeWidth=2;exitX=0.06;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="n2_3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n3_1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FAF5FF;strokeColor=#6B46C1;strokeWidth=1.2;fontSize=12;fontColor=#1A202C;" value="Mã PIN / OTP động&#xa;Gửi qua SMS hoặc ứng dụng" vertex="1">
+          <mxGeometry height="62" width="246" x="678" y="264" as="geometry" />
+        </mxCell>
+        <mxCell id="n3_2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FAF5FF;strokeColor=#6B46C1;strokeWidth=1.2;fontSize=12;fontColor=#1A202C;" value="Mã QR / Thẻ từ RFID&#xa;Quét quang học hoặc cảm ứng gần" vertex="1">
+          <mxGeometry height="62" width="246" x="678" y="346" as="geometry" />
+        </mxCell>
+        <mxCell id="n3_3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEFCBF;strokeColor=#B7791F;strokeWidth=2.5;fontSize=12;fontStyle=1;fontColor=#744210;" value="Sinh trắc học khuôn mặt&#xa;YuNet + SFace [★ Đề tài lựa chọn]" vertex="1">
+          <mxGeometry height="66" width="246" x="678" y="428" as="geometry" />
+        </mxCell>
+        <mxCell id="n3_4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEFCBF;strokeColor=#B7791F;strokeWidth=2.5;fontSize=12;fontStyle=1;fontColor=#744210;" value="Đa nhân tố kết hợp AI&#xa;Auth + Face + Giọng nói Gemini [★]" vertex="1">
+          <mxGeometry height="66" width="246" x="678" y="514" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c3_1" edge="1" parent="1" source="cat3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#6B46C1;strokeWidth=1.5;exitX=0.06;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="n3_1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c3_2" edge="1" parent="1" source="cat3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#6B46C1;strokeWidth=1.5;exitX=0.06;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="n3_2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c3_3" edge="1" parent="1" source="cat3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#B7791F;strokeWidth=2;exitX=0.06;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="n3_3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c3_4" edge="1" parent="1" source="cat3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#B7791F;strokeWidth=2;exitX=0.06;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="n3_4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n4_1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFAF0;strokeColor=#C05621;strokeWidth=1.2;fontSize=12;fontColor=#1A202C;" value="Trong nhà (Indoor)&#xa;Sảnh chung cư, trường học, văn phòng" vertex="1">
+          <mxGeometry height="62" width="246" x="982" y="264" as="geometry" />
+        </mxCell>
+        <mxCell id="n4_2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEFCBF;strokeColor=#B7791F;strokeWidth=2.5;fontSize=12;fontStyle=1;fontColor=#744210;" value="Bán ngoài trời / Ngoài trời&#xa;Bãi xe, trạm dừng [★ Có thể mở rộng]" vertex="1">
+          <mxGeometry height="66" width="246" x="982" y="346" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c4_1" edge="1" parent="1" source="cat4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#C05621;strokeWidth=1.5;exitX=0.06;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="n4_1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c4_2" edge="1" parent="1" source="cat4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#B7791F;strokeWidth=2;exitX=0.06;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="n4_2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_box" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F7FAFC;strokeColor=#CBD5E0;strokeWidth=1.2;" value="" vertex="1">
+          <mxGeometry height="60" width="1188" x="40" y="616" as="geometry" />
+        </mxCell>
+        <mxCell id="leg_sample1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEFCBF;strokeColor=#B7791F;strokeWidth=2.5;" value="" vertex="1">
+          <mxGeometry height="26" width="38" x="64" y="633" as="geometry" />
+        </mxCell>
+        <mxCell id="leg_txt1" parent="1" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontSize=12;fontColor=#2D3748;" value="Phương án / định hướng được lựa chọn trong mô hình mẫu Smart Locker 4 ngăn của đề tài (Lai đa nghiệp vụ, 4G, AI khuôn mặt + giọng nói, triển khai linh hoạt)." vertex="1">
+          <mxGeometry height="36" width="1090" x="114" y="628" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
