@@ -1,0 +1,79 @@
+<mxfile host="app.diagrams.net" modified="2026-12-25T00:00:00.000Z" agent="Antigravity" version="24.7.17" type="device">
+  <diagram id="c1-pipeline-ai-yunet-sface" name="Pipeline AI YuNet SFace và Gemini">
+    <mxGraphModel dx="1180" dy="660" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1160" pageHeight="620" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="title" value="PIPELINE NHẬN DIỆN KHUÔN MẶT (YUNET + SFACE) VÀ TRỢ LÝ HƯỚNG DẪN GEMINI" style="text;html=1;strokeColor=none;fillColor=#F1F5F9;align=center;verticalAlign=middle;rounded=1;fontSize=14.5;fontStyle=1;fontColor=#0F172A;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1080" height="44" as="geometry" />
+        </mxCell>
+
+        <!-- Face Recognition Lane -->
+        <mxCell id="lane1" value="Luồng 1 — Xác thực mở tủ không cần mã PIN (YuNet + SFace)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#475569;dashed=1;verticalAlign=top;spacingTop=8;fontSize=12;fontStyle=1;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="40" y="90" width="1080" height="205" as="geometry" />
+        </mxCell>
+        <mxCell id="f1" value="1. CameraX&#10;Thu khung hình RGB&#10;Kiểm tra độ sáng / góc" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1D4ED8;fontSize=11;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="65" y="145" width="175" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="f2" value="2. Mô hình YuNet&#10;Phát hiện khung mặt (bbox)&#10;&amp; 5 điểm mốc khuôn mặt" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EDE9FE;strokeColor=#6D28D9;strokeWidth=1.5;fontSize=11;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="275" y="145" width="185" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="f3" value="3. Căn chỉnh (AlignCrop)&#10;Xoay thẳng mặt về 112×112&#10;theo 5 landmarks" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E0F2FE;strokeColor=#0284C7;fontSize=11;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="495" y="145" width="180" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="f4" value="4. Mô hình SFace&#10;Trích xuất embedding&#10;vector 128 chiều" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EDE9FE;strokeColor=#6D28D9;strokeWidth=1.5;fontSize=11;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="710" y="145" width="175" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="f5" value="5. Cosine Similarity&#10;So khớp vector mẫu ≥ T&#10;(T = hiệu chỉnh thực nghiệm)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#15803D;strokeWidth=1.5;fontSize=11;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="920" y="145" width="175" height="100" as="geometry" />
+        </mxCell>
+
+        <!-- Arrows Lane 1 -->
+        <mxCell id="ef1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1D4ED8;strokeWidth=1.5;" edge="1" parent="1" source="f1" target="f2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ef2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#6D28D9;strokeWidth=1.5;" edge="1" parent="1" source="f2" target="f3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ef3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0284C7;strokeWidth=1.5;" edge="1" parent="1" source="f3" target="f4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ef4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#15803D;strokeWidth=1.5;" edge="1" parent="1" source="f4" target="f5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Gemini Lane -->
+        <mxCell id="lane2" value="Luồng 2 — Trợ lý hướng dẫn thao tác bằng giọng nói / văn bản (Gemini API)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#475569;dashed=1;verticalAlign=top;spacingTop=8;fontSize=12;fontStyle=1;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="40" y="325" width="1080" height="185" as="geometry" />
+        </mxCell>
+        <mxCell id="g1" value="1. Người dùng nói / gõ&#10;(Speech-to-Text Android)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1D4ED8;fontSize=11;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="65" y="375" width="215" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="g2" value="2. Đóng gói ngữ cảnh&#10;(Vai trò + màn hình hiện tại&#10;+ trạng thái đơn, bỏ PII)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#B45309;fontSize=11;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="325" y="375" width="225" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="g3" value="3. Gemini API&#10;System prompt giới hạn&#10;chỉ hướng dẫn Smart Locker" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EDE9FE;strokeColor=#6D28D9;strokeWidth=1.5;fontSize=11;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="595" y="375" width="225" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="g4" value="4. Phản hồi &amp; TTS&#10;Hiển thị ngắn gọn + đọc loa&#10;(Không tự mở khóa trực tiếp)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#15803D;fontSize=11;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="865" y="375" width="230" height="90" as="geometry" />
+        </mxCell>
+
+        <mxCell id="eg1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1D4ED8;strokeWidth=1.5;" edge="1" parent="1" source="g1" target="g2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eg2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#B45309;strokeWidth=1.5;" edge="1" parent="1" source="g2" target="g3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eg3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#15803D;strokeWidth=1.5;" edge="1" parent="1" source="g3" target="g4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="cap" value="Hình 1.8. Quy trình xử lý nhận diện khuôn mặt YuNet + SFace và trợ lý hướng dẫn ngữ cảnh bằng Gemini API" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=11;fontStyle=2;fontColor=#334155;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="40" y="530" width="1080" height="26" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
