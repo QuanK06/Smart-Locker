@@ -1,166 +1,83 @@
-<mxfile host="app.diagrams.net" agent="Antigravity" pages="2">
-  <diagram id="c1-vong-doi-ngan-tu" name="Vòng đời trạng thái ngăn tủ">
-    <mxGraphModel dx="1422" dy="820" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1360" pageHeight="700" math="0" shadow="0">
+<mxfile host="app.diagrams.net" modified="2026-12-26T00:00:00.000Z" agent="Antigravity" version="24.7.17" type="device">
+  <diagram id="c1-vong-doi-fsm" name="Máy trạng thái hữu hạn ngăn tủ">
+    <mxGraphModel dx="1180" dy="680" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1160" pageHeight="660" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <!-- Title -->
-        <mxCell id="title" value="HÌNH 1.3. SƠ ĐỒ MÁY TRẠNG THÁI VÒNG ĐỜI MỘT NGĂN TỦ (COMPARTMENT FSM)" style="text;html=1;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontSize=16;fontStyle=1;fontColor=#1A365D;" vertex="1" parent="1">
-          <mxGeometry x="220" y="12" width="920" height="30" as="geometry" />
+
+        <mxCell id="title" value="SƠ ĐỒ MÁY TRẠNG THÁI HỮU HẠN (FSM) CỦA MỖI NGĂN TỦ SMART LOCKER" style="text;html=1;strokeColor=none;fillColor=#F1F5F9;align=center;verticalAlign=middle;rounded=1;fontSize=15;fontStyle=1;fontColor=#0F172A;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1080" height="44" as="geometry" />
         </mxCell>
-        <!-- Start Node above Available -->
-        <mxCell id="start" value="" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#1A202C;strokeColor=#1A202C;" vertex="1" parent="1">
-          <mxGeometry x="226" y="72" width="32" height="32" as="geometry" />
+
+        <mxCell id="s_avail" value="AVAILABLE&#10;(Trống, sẵn sàng)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#15803D;strokeWidth=2;fontSize=12;fontStyle=1;fontColor=#14532D;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="80" y="180" width="210" height="80" as="geometry" />
         </mxCell>
-        <!-- Row 1: Drop-off phase -->
-        <mxCell id="st_avail" value="AVAILABLE&#xa;Sẵn sàng (Cửa đóng)" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#EBF8FF;strokeColor=#2B6CB0;strokeWidth=2;fontSize=12;fontStyle=1;fontColor=#1A365D;" vertex="1" parent="1">
-          <mxGeometry x="145" y="156" width="195" height="68" as="geometry" />
+
+        <mxCell id="s_res" value="RESERVED&#10;(Giữ chỗ 5 phút / Chờ bỏ đồ)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#B45309;strokeWidth=2;fontSize=12;fontStyle=1;fontColor=#78350F;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="455" y="180" width="250" height="80" as="geometry" />
         </mxCell>
-        <mxCell id="st_res" value="RESERVED&#xa;Đã giữ chỗ cho đơn" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#EBF8FF;strokeColor=#2B6CB0;strokeWidth=1.8;fontSize=12;fontStyle=1;fontColor=#1A365D;" vertex="1" parent="1">
-          <mxGeometry x="415" y="156" width="195" height="68" as="geometry" />
+
+        <mxCell id="s_occ" value="OCCUPIED&#10;(Đã có hàng — cửa đóng kín)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1D4ED8;strokeWidth=2;fontSize=12;fontStyle=1;fontColor=#1E3A8A;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="855" y="180" width="230" height="80" as="geometry" />
         </mxCell>
-        <mxCell id="st_unl" value="UNLOCKING&#xa;Đang mở chốt gửi đồ" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFAF0;strokeColor=#C05621;strokeWidth=1.8;fontSize=12;fontStyle=1;fontColor=#7B341E;" vertex="1" parent="1">
-          <mxGeometry x="685" y="156" width="195" height="68" as="geometry" />
+
+        <mxCell id="s_ovd" value="OVERDUE&#10;(Quá hạn lưu giữ)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFEDD5;strokeColor=#C2410C;strokeWidth=2;fontSize=12;fontStyle=1;fontColor=#7C2D12;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="855" y="385" width="230" height="80" as="geometry" />
         </mxCell>
-        <mxCell id="st_open" value="DOOR_OPEN&#xa;Cửa mở (Đang đặt hàng)" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFAF0;strokeColor=#C05621;strokeWidth=1.8;fontSize=12;fontStyle=1;fontColor=#7B341E;" vertex="1" parent="1">
-          <mxGeometry x="960" y="156" width="215" height="68" as="geometry" />
+
+        <mxCell id="s_fault" value="FAULT&#10;(Lỗi kẹt chốt — cô lập)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#B91C1C;strokeWidth=2;fontSize=12;fontStyle=1;fontColor=#7F1D1D;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="455" y="385" width="250" height="80" as="geometry" />
         </mxCell>
-        <!-- Row 2: Storage & Payment phase -->
-        <mxCell id="st_occ" value="OCCUPIED&#xa;Đang chứa hàng / đồ" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#E6FFFA;strokeColor=#2C7A7B;strokeWidth=2;fontSize=12;fontStyle=1;fontColor=#234E52;" vertex="1" parent="1">
-          <mxGeometry x="960" y="328" width="215" height="68" as="geometry" />
-        </mxCell>
-        <mxCell id="st_pay" value="PENDING_PAYMENT&#xa;Chờ thanh toán VietQR" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FAF5FF;strokeColor=#6B46C1;strokeWidth=1.8;fontSize=12;fontStyle=1;fontColor=#44337A;" vertex="1" parent="1">
-          <mxGeometry x="685" y="328" width="195" height="68" as="geometry" />
-        </mxCell>
-        <mxCell id="st_ready" value="READY_FOR_PICKUP&#xa;Sẵn sàng nhận hàng" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#F0FFF4;strokeColor=#2F855A;strokeWidth=2;fontSize=12;fontStyle=1;fontColor=#22543D;" vertex="1" parent="1">
-          <mxGeometry x="415" y="328" width="195" height="68" as="geometry" />
-        </mxCell>
-        <mxCell id="st_punl" value="PICKUP_UNLOCKING&#xa;Đang mở chốt nhận hàng" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFAF0;strokeColor=#C05621;strokeWidth=1.8;fontSize=12;fontStyle=1;fontColor=#7B341E;" vertex="1" parent="1">
-          <mxGeometry x="145" y="328" width="195" height="68" as="geometry" />
-        </mxCell>
-        <!-- Row 3: Pickup door & Exceptions -->
-        <mxCell id="st_popen" value="PICKUP_DOOR_OPEN&#xa;Cửa mở (Đang lấy hàng)" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFFAF0;strokeColor=#C05621;strokeWidth=1.8;fontSize=12;fontStyle=1;fontColor=#7B341E;" vertex="1" parent="1">
-          <mxGeometry x="145" y="492" width="195" height="68" as="geometry" />
-        </mxCell>
-        <mxCell id="note_adm" value="Admin có thể khóa/mở&#xa;khẩn cấp (ghi Audit Log)" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fillColor=#EDF2F7;strokeColor=#718096;fontSize=11;fontColor=#2D3748;size=14;" vertex="1" parent="1">
-          <mxGeometry x="415" y="492" width="195" height="68" as="geometry" />
-        </mxCell>
-        <mxCell id="st_maint" value="MAINTENANCE&#xa;Bảo trì / Tạm khóa ngăn" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFF5F5;strokeColor=#C53030;strokeWidth=2;fontSize=12;fontStyle=1;fontColor=#742A2A;" vertex="1" parent="1">
-          <mxGeometry x="685" y="492" width="195" height="68" as="geometry" />
-        </mxCell>
-        <mxCell id="st_ajar" value="ALERT_DOOR_AJAR&#xa;Cảnh báo cửa mở quá hạn" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FED7D7;strokeColor=#9B2C2C;strokeWidth=2;fontSize=12;fontStyle=1;fontColor=#742A2A;" vertex="1" parent="1">
-          <mxGeometry x="960" y="492" width="215" height="68" as="geometry" />
-        </mxCell>
+
         <!-- Transitions -->
-        <mxCell id="e_start" value="Khởi tạo (cửa đóng)" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#1A202C;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=10.5;fontColor=#1A202C;" edge="1" parent="1" source="start" target="st_avail">
+        <mxCell id="e1" value="Đặt ngăn / Shipper chọn" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#15803D;strokeWidth=1.5;fontSize=10.5;fontFamily=Times New Roman;" edge="1" parent="1" source="s_avail" target="s_res">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e_1" value="Đặt / Giữ ngăn" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#2B6CB0;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=10;fontColor=#1A365D;" edge="1" parent="1" source="st_avail" target="st_res">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="e_2" value="Lệnh mở hợp lệ" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#C05621;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=10;fontColor=#7B341E;" edge="1" parent="1" source="st_res" target="st_unl">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="e_3" value="Cảm biến MỞ" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#C05621;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=10;fontColor=#7B341E;" edge="1" parent="1" source="st_unl" target="st_open">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <!-- Timeout / Cancel back to Available -->
-        <mxCell id="e_cancel" value="Hủy đơn / Hết hạn giữ chỗ" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#718096;strokeWidth=1.5;dashed=1;endArrow=block;endFill=1;fontSize=10;fontColor=#4A5568;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.8;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="st_res" target="st_avail">
+        <mxCell id="e2" value="Hết 5p / Hủy đơn" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#B45309;dashed=1;fontSize=10.5;fontFamily=Times New Roman;" edge="1" parent="1" source="s_res" target="s_avail">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="513" y="120" />
-              <mxPoint x="301" y="120" />
+              <mxPoint x="580" y="130" />
+              <mxPoint x="185" y="130" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e_timeout" value="Timeout: không ai mở cửa (hoàn trạng thái)" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#C53030;strokeWidth=1.5;dashed=1;endArrow=block;endFill=1;fontSize=10;fontColor=#9B2C2C;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="st_unl" target="st_avail">
+        <mxCell id="e3" value="PAID / DEPOSIT + DOOR_CLOSED" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1D4ED8;strokeWidth=1.5;fontSize=10.5;fontFamily=Times New Roman;" edge="1" parent="1" source="s_res" target="s_occ">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="Quá storageDeadline" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#C2410C;strokeWidth=1.5;fontSize=10.5;fontFamily=Times New Roman;" edge="1" parent="1" source="s_occ" target="s_ovd">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="Lấy hàng + DOOR_CLOSED" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#15803D;strokeWidth=1.5;fontSize=10.5;fontFamily=Times New Roman;" edge="1" parent="1" source="s_occ" target="s_avail">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="783" y="66" />
-              <mxPoint x="278" y="66" />
-              <mxPoint x="278" y="156" />
+              <mxPoint x="970" y="95" />
+              <mxPoint x="145" y="95" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e_close_in" value="Cảm biến ĐÓNG" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#2C7A7B;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=10;fontColor=#234E52;" edge="1" parent="1" source="st_open" target="st_occ">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <!-- Door ajar alert outer right lane -->
-        <mxCell id="e_ajar" value="Mở quá ngưỡng&#xa;(gửi FCM)" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#9B2C2C;strokeWidth=1.6;dashed=1;endArrow=block;endFill=1;fontSize=10;fontColor=#9B2C2C;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="st_open" target="st_ajar">
+        <mxCell id="e6" value="Trả phụ phí + Lấy hàng" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#15803D;dashed=1;fontSize=10.5;fontFamily=Times New Roman;" edge="1" parent="1" source="s_ovd" target="s_avail">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="1250" y="190" />
-              <mxPoint x="1250" y="526" />
+              <mxPoint x="970" y="520" />
+              <mxPoint x="185" y="520" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e_pay_req" value="Phát sinh phí" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#6B46C1;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=10;fontColor=#44337A;" edge="1" parent="1" source="st_occ" target="st_pay">
+        <mxCell id="e7" value="JAMMED (2 xung)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#B91C1C;strokeWidth=1.5;fontSize=10.5;fontFamily=Times New Roman;" edge="1" parent="1" source="s_res" target="s_fault">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e_pay_ok" value="Webhook SePay OK" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#2F855A;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=10;fontColor=#22543D;" edge="1" parent="1" source="st_pay" target="st_ready">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <!-- Bypass payment for prepaid/free -->
-        <mxCell id="e_free" value="Miễn phí hoặc đã trả trước" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#2F855A;strokeWidth=1.6;dashed=1;endArrow=block;endFill=1;fontSize=10;fontColor=#22543D;exitX=0.25;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="st_occ" target="st_ready">
+        <mxCell id="e8" value="Admin kiểm tra &amp; reset" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#B91C1C;dashed=1;fontSize=10.5;fontFamily=Times New Roman;" edge="1" parent="1" source="s_fault" target="s_avail">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="1014" y="276" />
-              <mxPoint x="513" y="276" />
+              <mxPoint x="260" y="425" />
+              <mxPoint x="260" y="260" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e_auth_pick" value="App / AI Face" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#C05621;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=10;fontColor=#7B341E;" edge="1" parent="1" source="st_ready" target="st_punl">
-          <mxGeometry relative="1" as="geometry" />
+
+        <mxCell id="note" value="Quy tắc bất biến: Ngăn chỉ quay về AVAILABLE hoặc chuyển OCCUPIED khi nhận đủ cặp sự kiện DOOR_OPEN → DOOR_CLOSED từ công tắc hành trình vật lý." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#94A3B8;fontSize=11;align=left;spacingLeft=14;spacingRight=14;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="80" y="560" width="1005" height="44" as="geometry" />
         </mxCell>
-        <mxCell id="e_popen" value="Cảm biến MỞ" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#C05621;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=10;fontColor=#7B341E;" edge="1" parent="1" source="st_punl" target="st_popen">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <!-- Return from Pickup Open to Available -->
-        <mxCell id="e_finish" value="Cảm biến ĐÓNG (Hoàn tất)" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#2F855A;strokeWidth=2;endArrow=block;endFill=1;fontSize=10.5;fontStyle=1;fontColor=#22543D;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.65;entryDx=0;entryDy=0;" edge="1" parent="1" source="st_popen" target="st_avail">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="86" y="526" />
-              <mxPoint x="86" y="200" />
-            </Array>
-          </mxGeometry>
-        </mxCell>
-        <!-- Exceptions to Maintenance -->
-        <mxCell id="e_ajar_m" value="Kẹt chốt / Lỗi" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#9B2C2C;strokeWidth=1.5;dashed=1;endArrow=block;endFill=1;fontSize=10;fontColor=#9B2C2C;" edge="1" parent="1" source="st_ajar" target="st_maint">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="e_occ_m" value="Phát hiện sự cố phần cứng" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#C53030;strokeWidth=1.5;dashed=1;endArrow=block;endFill=1;fontSize=10;fontColor=#9B2C2C;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="st_occ" target="st_maint">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="1068" y="442" />
-              <mxPoint x="783" y="442" />
-            </Array>
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="e_adm_m" value="Thao tác" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#718096;strokeWidth=1.4;dashed=1;endArrow=block;endFill=1;fontSize=10;fontColor=#4A5568;" edge="1" parent="1" source="note_adm" target="st_maint">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <!-- Restore from Maintenance to Available along bottom outer lane -->
-        <mxCell id="e_restore" value="Admin kiểm tra &amp; mở lại ngăn (chỉ khi cảm biến xác nhận ĐÓNG)" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#2B6CB0;strokeWidth=1.8;dashed=1;endArrow=block;endFill=1;fontSize=10.5;fontColor=#1A365D;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.3;entryDx=0;entryDy=0;" edge="1" parent="1" source="st_maint" target="st_avail">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="783" y="610" />
-              <mxPoint x="32" y="610" />
-              <mxPoint x="32" y="176" />
-            </Array>
-          </mxGeometry>
-        </mxCell>
-        <!-- Legend bar -->
-        <mxCell id="legend" value="Chú giải màu:   ■ Xanh dương: Chờ / giữ chỗ   ■ Cam: Thao tác cửa / khóa chốt   ■ Xanh ngọc: Đang lưu trữ   ■ Tím: Đối soát thanh toán   ■ Xanh lá: Sẵn sàng / hoàn tất   ■ Đỏ: Lỗi / cảnh báo" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F7FAFC;strokeColor=#CBD5E0;strokeWidth=1.2;fontSize=11;fontColor=#2D3748;align=center;" vertex="1" parent="1">
-          <mxGeometry x="40" y="642" width="1280" height="36" as="geometry" />
-        </mxCell>
-      </root>
-    </mxGraphModel>
-  </diagram>
-  <diagram id="Hr0KkGjGtPALBJpD4xGL" name="Trang-2">
-    <mxGraphModel dx="1030" dy="608" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
-      <root>
-        <mxCell id="0" />
-        <mxCell id="1" parent="0" />
       </root>
     </mxGraphModel>
   </diagram>
