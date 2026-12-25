@@ -1,0 +1,11 @@
+name = "smart-locker-sepay-webhook"
+main = "src/worker.js"
+compatibility_date = "2025-01-01"
+
+[vars]
+FIREBASE_PROJECT_ID = "CHANGE_ME_FIREBASE_PROJECT_ID"
+
+# Các khóa bí mật cần thiết lập bằng `wrangler secret put`:
+# - SEPAY_WEBHOOK_KEY
+# - FIREBASE_SERVICE_TOKEN (OAuth2 access token / JWT bridge)
+# - FCM_SERVER_KEY (hoặc HTTP v1 access token)

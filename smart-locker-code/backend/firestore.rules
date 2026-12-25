@@ -1,0 +1,547 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model — Smart Locker (4 Compartments)
+// ===============================================================
+//
+// Roles: 'customer' | 'shipper' | 'admin'
+// Note: Timestamps in this app are stored as Unix epoch milliseconds (int).
+//
+// Collection: users/{uid}
+//   - uid: string (required, immutable, == auth.uid)
+//   - email: string (required, email format, max 160 chars, immutable for non-admin)
+//   - fullName: string (required, max 100 chars)
+//   - phone: string (required, max 24 chars)
+//   - role: string (required, enum ['customer', 'shipper', 'admin']; 'customer' on self-create; immutable for non-admin)
+//   - fcmToken: string (optional, max 512 chars)
+//   - createdAt: int (required, > 0, immutable)
+//   - updatedAt: int (optional, > 0)
+//
+// Collection: face_templates/{templateId}
+//   Biometric embeddings under Vietnam Decree 13/2023/ND-CP.
+//   - templateId: string (required, max 128 chars)
+//   - uid: string (required, immutable, == auth.uid)
+//   - embedding: list of 128 numbers (required, size == 128)
+//   - modelVersion: string (required, max 64 chars)
+//   - consentAt: int (required, > 0 — explicit consent timestamp)
+//   - isActive: bool (required)
+//
+// Collection: lockers/{lockerId}
+//   - lockerId: string (required, max 64 chars)
+//   - name: string (required, max 120 chars)
+//   - location: string (required, max 200 chars)
+//   - networkState: string (required, enum ['ONLINE', 'OFFLINE'])
+//   - rssiDbm: int (required, -150..0)
+//   - freeHeap: int (required, >= 0)
+//   - lastSeenAt: int (required, >= 0)
+//   - updatedAt: int (optional, >= 0)
+//
+// Collection: compartments/{compartmentId}
+//   - compartmentId: string (required, max 80 chars)
+//   - lockerId: string (required, max 64 chars)
+//   - index: int (required, 1..4)
+//   - status: string (required, enum ['AVAILABLE', 'RESERVED', 'OCCUPIED', 'OVERDUE', 'FAULT'])
+//   - doorState: string (required, enum ['OPEN', 'CLOSED', 'UNKNOWN'])
+//   - activeOrderId: string | null (required, max 64 chars if string)
+//   - updatedAt: int (optional, >= 0)
+//
+// Collection: orders/{orderId}
+//   - orderId: string (required, immutable, max 64 chars)
+//   - type: string (required, immutable, enum ['SELF_STORAGE', 'DELIVERY'])
+//   - userId: string (required, immutable, max 128 chars — customer UID or receiver phone for DELIVERY)
+//   - shipperId: string | null (optional, immutable, max 128 chars)
+//   - lockerId: string (required, immutable, max 64 chars)
+//   - compartmentId: string (required, immutable, max 80 chars)
+//   - compartmentIndex: int (required, immutable, 1..4)
+//   - paymentCode: string (required, immutable, max 32 chars)
+//   - trackingCode: string (optional, max 64 chars)
+//   - expectedAmount: int (required, >= 0)
+//   - durationHours: int (optional, 1..168)
+//   - status: string (required, enum ['PENDING_PAYMENT', 'DEPOSIT_WAIT', 'PAID', 'DEPOSITED', 'COMPLETED', 'CANCELLED', 'EXPIRED'])
+//   - holdExpiresAt: int (optional, >= 0)
+//   - paidAt: int (optional, >= 0 — written by server/Worker)
+//   - createdAt: int (required, immutable, > 0)
+//   - updatedAt: int (optional, >= 0)
+//
+// Collection: payments/{txId}
+//   Server-only (Cloudflare Worker / Admin SDK). Read by admin only.
+//
+// Collection: payment_exceptions/{excId}
+//   Created by server/Worker. Read and resolved by admin only.
+//   - excId: string (required, immutable)
+//   - txId: string (required, immutable)
+//   - reason: string (required, immutable)
+//   - rawContent: string (required, immutable, max 300 chars)
+//   - amount: int (required, immutable, >= 0)
+//   - referenceCode: string (required, immutable)
+//   - status: string (required, enum ['OPEN', 'RESOLVED'])
+//   - createdAt: int (required, immutable)
+//   - resolvedBy: string (optional, == admin auth.uid)
+//   - resolutionNote: string (optional, max 500 chars)
+//   - resolvedAt: int (optional, > 0)
+//
+// Collection: commands/{commandId}
+//   Append-only IoT unlock commands (update/delete denied for clients).
+//   - commandId: string (required, max 64 chars)
+//   - lockerId: string (required, max 64 chars)
+//   - compartmentId: string (required, max 80 chars)
+//   - compartmentIndex: int (required, 1..4)
+//   - action: string (required, enum ['UNLOCK', 'FORCE_UNLOCK'])
+//   - pulseMs: int (required, 100..2000)
+//   - expiresAt: int (required, > 0)
+//   - result: string (required, 'PENDING' on client create)
+//   - actorUid: string (required, == auth.uid)
+//   - reason: string (required, max 300 chars; >= 10 chars for FORCE_UNLOCK)
+//   - orderId: string | null (optional, max 64 chars)
+//   - createdAt: int (required, > 0)
+//
+// Collection: access_logs/{logId}
+//   Append-only audit trail (update/delete denied for clients).
+//   - logId: string (optional, max 64 chars)
+//   - orderId: string | null (optional, max 64 chars)
+//   - compartmentId: string (required, max 80 chars)
+//   - actorUid: string (required, == auth.uid)
+//   - actorRole: string (required, enum ['customer', 'shipper', 'admin'])
+//   - method: string (required, max 32 chars)
+//   - event: string (required, max 64 chars)
+//   - reason: string (required, max 300 chars)
+//   - createdAt: int (required, > 0)
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function uidUnchanged() {
+      return !('uid' in request.resource.data) ||
+        request.resource.data.uid == request.auth.uid;
+    }
+
+    function uidNotModified() {
+      return !('uid' in request.resource.data) ||
+        request.resource.data.uid == resource.data.uid;
+    }
+
+    function userDocPath() {
+      return /databases/$(database)/documents/users/$(request.auth.uid);
+    }
+
+    function getUserRole() {
+      return request.auth.token.role is string
+        ? request.auth.token.role
+        : (exists(userDocPath()) ? get(userDocPath()).data.role : '');
+    }
+
+    function isAdmin() {
+      return isAuthenticated() && (
+        request.auth.token.role == 'admin' ||
+        (exists(userDocPath()) && get(userDocPath()).data.role == 'admin')
+      );
+    }
+
+    function isShipper() {
+      return isAuthenticated() && (
+        request.auth.token.role == 'shipper' ||
+        (exists(userDocPath()) && get(userDocPath()).data.role == 'shipper')
+      );
+    }
+
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    function isValidEmail(email) {
+      return email is string &&
+        email.size() <= 160 &&
+        email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
+    }
+
+    function isOptionalStringMax(data, field, maxLen) {
+      return !(field in data) ||
+        (data[field] is string && data[field].size() <= maxLen);
+    }
+
+    function isOptionalNullableStringMax(data, field, maxLen) {
+      return !(field in data) ||
+        data[field] == null ||
+        (data[field] is string && data[field].size() <= maxLen);
+    }
+
+    function isOptionalNonNegativeInt(data, field) {
+      return !(field in data) ||
+        (data[field] is int && data[field] >= 0);
+    }
+
+    function isOrderActor(orderData) {
+      return isAuthenticated() && (
+        orderData.userId == request.auth.uid ||
+        orderData.shipperId == request.auth.uid
+      );
+    }
+
+    function canReadOrderId(orderId) {
+      return orderId is string &&
+        orderId.size() > 0 &&
+        exists(/databases/$(database)/documents/orders/$(orderId)) &&
+        isOrderActor(get(/databases/$(database)/documents/orders/$(orderId)).data);
+    }
+
+    function isValidActiveOrderAfter(orderId, compId) {
+      return orderId is string &&
+        orderId.size() > 0 &&
+        orderId.size() <= 64 &&
+        getAfter(/databases/$(database)/documents/orders/$(orderId)) != null &&
+        getAfter(/databases/$(database)/documents/orders/$(orderId)).data.compartmentId == compId &&
+        isOrderActor(getAfter(/databases/$(database)/documents/orders/$(orderId)).data);
+    }
+
+    function isOwnerOfActiveOrder(orderId) {
+      return orderId is string &&
+        orderId.size() > 0 &&
+        exists(/databases/$(database)/documents/orders/$(orderId)) &&
+        isOrderActor(get(/databases/$(database)/documents/orders/$(orderId)).data);
+    }
+
+    // ===============================================================
+    // Domain Validators (used in BOTH create and update)
+    // ===============================================================
+
+    function isValidUser(data) {
+      return hasRequiredFields(['uid', 'email', 'fullName', 'phone', 'role', 'createdAt']) &&
+        hasOnlyAllowedFields(['uid', 'email', 'fullName', 'phone', 'role', 'fcmToken', 'createdAt', 'updatedAt']) &&
+        data.uid is string && data.uid.size() > 0 && data.uid.size() <= 128 &&
+        isValidEmail(data.email) &&
+        data.fullName is string && data.fullName.size() <= 100 &&
+        data.phone is string && data.phone.size() <= 24 &&
+        data.role in ['customer', 'shipper', 'admin'] &&
+        isOptionalStringMax(data, 'fcmToken', 512) &&
+        data.createdAt is int && data.createdAt > 0 &&
+        isOptionalNonNegativeInt(data, 'updatedAt');
+    }
+
+    function isValidFaceTemplate(data) {
+      return hasRequiredFields(['templateId', 'uid', 'embedding', 'modelVersion', 'consentAt', 'isActive']) &&
+        hasOnlyAllowedFields(['templateId', 'uid', 'embedding', 'modelVersion', 'consentAt', 'isActive']) &&
+        data.templateId is string && data.templateId.size() > 0 && data.templateId.size() <= 128 &&
+        data.uid is string && data.uid == request.auth.uid &&
+        data.embedding is list && data.embedding.size() == 128 &&
+        data.modelVersion is string && data.modelVersion.size() > 0 && data.modelVersion.size() <= 64 &&
+        data.consentAt != null && data.consentAt is int && data.consentAt > 0 &&
+        data.isActive is bool;
+    }
+
+    function isValidLocker(data) {
+      return hasRequiredFields(['lockerId', 'name', 'location', 'networkState', 'rssiDbm', 'freeHeap', 'lastSeenAt']) &&
+        hasOnlyAllowedFields(['lockerId', 'name', 'location', 'networkState', 'rssiDbm', 'freeHeap', 'lastSeenAt', 'updatedAt']) &&
+        data.lockerId is string && data.lockerId.size() > 0 && data.lockerId.size() <= 64 &&
+        data.name is string && data.name.size() > 0 && data.name.size() <= 120 &&
+        data.location is string && data.location.size() <= 200 &&
+        data.networkState in ['ONLINE', 'OFFLINE'] &&
+        data.rssiDbm is int && data.rssiDbm >= -150 && data.rssiDbm <= 0 &&
+        data.freeHeap is int && data.freeHeap >= 0 &&
+        data.lastSeenAt is int && data.lastSeenAt >= 0 &&
+        isOptionalNonNegativeInt(data, 'updatedAt');
+    }
+
+    function isValidCompartment(data) {
+      return hasRequiredFields(['compartmentId', 'lockerId', 'index', 'status', 'doorState', 'activeOrderId']) &&
+        hasOnlyAllowedFields(['compartmentId', 'lockerId', 'index', 'status', 'doorState', 'activeOrderId', 'updatedAt']) &&
+        data.compartmentId is string && data.compartmentId.size() > 0 && data.compartmentId.size() <= 80 &&
+        data.lockerId is string && data.lockerId.size() > 0 && data.lockerId.size() <= 64 &&
+        data.index is int && data.index >= 1 && data.index <= 4 &&
+        data.status in ['AVAILABLE', 'RESERVED', 'OCCUPIED', 'OVERDUE', 'FAULT'] &&
+        data.doorState in ['OPEN', 'CLOSED', 'UNKNOWN'] &&
+        (data.activeOrderId == null || (data.activeOrderId is string && data.activeOrderId.size() <= 64)) &&
+        isOptionalNonNegativeInt(data, 'updatedAt');
+    }
+
+    function isValidOrder(data) {
+      return hasRequiredFields(['orderId', 'type', 'userId', 'lockerId', 'compartmentId', 'compartmentIndex', 'paymentCode', 'expectedAmount', 'status', 'createdAt']) &&
+        hasOnlyAllowedFields([
+          'orderId', 'type', 'userId', 'shipperId', 'lockerId',
+          'compartmentId', 'compartmentIndex', 'paymentCode', 'trackingCode',
+          'expectedAmount', 'durationHours', 'status', 'holdExpiresAt',
+          'paidAt', 'createdAt', 'updatedAt'
+        ]) &&
+        data.orderId is string && data.orderId.size() > 0 && data.orderId.size() <= 64 &&
+        data.type in ['SELF_STORAGE', 'DELIVERY'] &&
+        data.userId is string && data.userId.size() > 0 && data.userId.size() <= 128 &&
+        isOptionalNullableStringMax(data, 'shipperId', 128) &&
+        data.lockerId is string && data.lockerId.size() > 0 && data.lockerId.size() <= 64 &&
+        data.compartmentId is string && data.compartmentId.size() > 0 && data.compartmentId.size() <= 80 &&
+        data.compartmentIndex is int && data.compartmentIndex >= 1 && data.compartmentIndex <= 4 &&
+        data.paymentCode is string && data.paymentCode.size() <= 32 &&
+        isOptionalStringMax(data, 'trackingCode', 64) &&
+        data.expectedAmount is int && data.expectedAmount >= 0 &&
+        (!('durationHours' in data) || (data.durationHours is int && data.durationHours >= 1 && data.durationHours <= 168)) &&
+        data.status in ['PENDING_PAYMENT', 'DEPOSIT_WAIT', 'PAID', 'DEPOSITED', 'COMPLETED', 'CANCELLED', 'EXPIRED'] &&
+        isOptionalNonNegativeInt(data, 'holdExpiresAt') &&
+        isOptionalNonNegativeInt(data, 'paidAt') &&
+        data.createdAt is int && data.createdAt > 0 &&
+        isOptionalNonNegativeInt(data, 'updatedAt');
+    }
+
+    function isValidPaymentExceptionResolution(data) {
+      return hasRequiredFields(['excId', 'txId', 'reason', 'rawContent', 'amount', 'referenceCode', 'status', 'createdAt']) &&
+        hasOnlyAllowedFields([
+          'excId', 'txId', 'reason', 'rawContent', 'amount', 'referenceCode',
+          'status', 'createdAt', 'resolvedBy', 'resolutionNote', 'resolvedAt'
+        ]) &&
+        data.status in ['OPEN', 'RESOLVED'] &&
+        data.rawContent is string && data.rawContent.size() <= 300 &&
+        isOptionalStringMax(data, 'resolvedBy', 128) &&
+        isOptionalStringMax(data, 'resolutionNote', 500) &&
+        isOptionalNonNegativeInt(data, 'resolvedAt');
+    }
+
+    function isValidCommand(data) {
+      return hasRequiredFields(['commandId', 'lockerId', 'compartmentId', 'compartmentIndex', 'action', 'pulseMs', 'expiresAt', 'result', 'actorUid', 'reason', 'createdAt']) &&
+        hasOnlyAllowedFields([
+          'commandId', 'lockerId', 'compartmentId', 'compartmentIndex',
+          'action', 'pulseMs', 'expiresAt', 'result', 'actorUid',
+          'reason', 'orderId', 'createdAt'
+        ]) &&
+        data.commandId is string && data.commandId.size() > 0 && data.commandId.size() <= 64 &&
+        data.lockerId is string && data.lockerId.size() > 0 && data.lockerId.size() <= 64 &&
+        data.compartmentId is string && data.compartmentId.size() > 0 && data.compartmentId.size() <= 80 &&
+        data.compartmentIndex is int && data.compartmentIndex >= 1 && data.compartmentIndex <= 4 &&
+        data.action in ['UNLOCK', 'FORCE_UNLOCK'] &&
+        data.pulseMs is int && data.pulseMs >= 100 && data.pulseMs <= 2000 &&
+        data.expiresAt is int && data.expiresAt > 0 &&
+        data.result == 'PENDING' &&
+        data.actorUid is string && data.actorUid == request.auth.uid &&
+        data.reason is string && data.reason.size() <= 300 &&
+        isOptionalNullableStringMax(data, 'orderId', 64) &&
+        data.createdAt is int && data.createdAt > 0;
+    }
+
+    function isValidAccessLog(data) {
+      return hasRequiredFields(['compartmentId', 'actorUid', 'actorRole', 'method', 'event', 'reason', 'createdAt']) &&
+        hasOnlyAllowedFields(['logId', 'orderId', 'compartmentId', 'actorUid', 'actorRole', 'method', 'event', 'reason', 'createdAt']) &&
+        isOptionalStringMax(data, 'logId', 64) &&
+        isOptionalNullableStringMax(data, 'orderId', 64) &&
+        data.compartmentId is string && data.compartmentId.size() > 0 && data.compartmentId.size() <= 80 &&
+        data.actorUid is string && data.actorUid == request.auth.uid &&
+        data.actorRole in ['customer', 'shipper', 'admin'] &&
+        data.method is string && data.method.size() > 0 && data.method.size() <= 32 &&
+        data.event is string && data.event.size() > 0 && data.event.size() <= 64 &&
+        data.reason is string && data.reason.size() <= 300 &&
+        data.createdAt is int && data.createdAt > 0;
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    // 1. users/{uid}
+    // User can read/update own profile without escalating role; admin can read all and update roles.
+    match /users/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+      allow create: if isOwner(uid) &&
+        uidUnchanged() &&
+        request.resource.data.uid == uid &&
+        isValidUser(request.resource.data) &&
+        request.resource.data.role == 'customer';
+      allow update: if isValidUser(request.resource.data) && (
+        (
+          isOwner(uid) &&
+          uidNotModified() &&
+          areImmutableFieldsUnchanged(['uid', 'email', 'role', 'createdAt'])
+        ) || (
+          isAdmin() &&
+          areImmutableFieldsUnchanged(['uid', 'createdAt'])
+        )
+      );
+      allow delete: if false;
+    }
+
+    // 2. face_templates/{templateId}
+    // Biometric templates (Vietnam Decree 13/2023/ND-CP): owner-only read/create/delete; update denied.
+    match /face_templates/{templateId} {
+      allow read: if isAuthenticated() && resource.data.uid == request.auth.uid;
+      allow create: if isAuthenticated() &&
+        uidUnchanged() &&
+        isValidFaceTemplate(request.resource.data);
+      allow update: if false;
+      allow delete: if isAuthenticated() && resource.data.uid == request.auth.uid;
+    }
+
+    // 3. lockers/{lockerId}
+    // Any signed-in user can read; only admin can write (server/Admin SDK bypasses rules).
+    match /lockers/{lockerId} {
+      allow read: if isAuthenticated();
+      allow create, update: if isAdmin() && isValidLocker(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    // 4. compartments/{compartmentId}
+    // Any signed-in user can read.
+    // Customer/shipper can only transition AVAILABLE -> RESERVED (with activeOrderId)
+    // or cancel their own RESERVED -> AVAILABLE (activeOrderId = null).
+    // Clients cannot set FAULT, OCCUPIED, or OVERDUE. Admin can update any status.
+    match /compartments/{compartmentId} {
+      allow read: if isAuthenticated();
+      allow create: if isAdmin() && isValidCompartment(request.resource.data);
+      allow update: if isValidCompartment(request.resource.data) && (
+        isAdmin() || (
+          isAuthenticated() &&
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'activeOrderId', 'updatedAt']) &&
+          (
+            // Reserve: AVAILABLE -> RESERVED with valid order created in the same transaction
+            (
+              resource.data.status == 'AVAILABLE' &&
+              request.resource.data.status == 'RESERVED' &&
+              isValidActiveOrderAfter(request.resource.data.activeOrderId, compartmentId)
+            ) ||
+            // Release/Cancel: RESERVED -> AVAILABLE by owner of the active order
+            (
+              resource.data.status == 'RESERVED' &&
+              request.resource.data.status == 'AVAILABLE' &&
+              request.resource.data.activeOrderId == null &&
+              isOwnerOfActiveOrder(resource.data.activeOrderId)
+            )
+          )
+        )
+      );
+      allow delete: if isAdmin();
+    }
+
+    // 5. orders/{orderId}
+    // Read by owner (userId), assigned shipperId, or admin.
+    // Clients cannot set status to PAID or COMPLETED directly.
+    match /orders/{orderId} {
+      allow read: if isAdmin() || isOrderActor(resource.data);
+      allow create: if isAuthenticated() &&
+        isValidOrder(request.resource.data) &&
+        request.resource.data.orderId == orderId &&
+        !(request.resource.data.status in ['PAID', 'COMPLETED']) &&
+        (
+          // Customer self-storage order
+          (
+            request.resource.data.type == 'SELF_STORAGE' &&
+            request.resource.data.status == 'PENDING_PAYMENT' &&
+            request.resource.data.userId == request.auth.uid &&
+            request.resource.data.expectedAmount > 0 &&
+            (!('shipperId' in request.resource.data) || request.resource.data.shipperId == null)
+          ) ||
+          // Shipper delivery order
+          (
+            isShipper() &&
+            request.resource.data.type == 'DELIVERY' &&
+            request.resource.data.status == 'DEPOSIT_WAIT' &&
+            request.resource.data.shipperId == request.auth.uid
+          )
+        );
+      allow update: if isValidOrder(request.resource.data) &&
+        areImmutableFieldsUnchanged([
+          'orderId', 'type', 'userId', 'shipperId', 'lockerId',
+          'compartmentId', 'compartmentIndex', 'paymentCode', 'createdAt'
+        ]) &&
+        (
+          // Customer can only cancel their own PENDING_PAYMENT order
+          (
+            isOwner(resource.data.userId) &&
+            resource.data.status == 'PENDING_PAYMENT' &&
+            request.resource.data.status == 'CANCELLED' &&
+            request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt'])
+          ) ||
+          // Admin can update orders (excluding direct PAID fabrication; PAID comes from Worker/server)
+          (
+            isAdmin() &&
+            !(request.resource.data.status in ['PAID', 'COMPLETED'])
+          )
+        );
+      allow delete: if false;
+    }
+
+    // 6. payments/{txId}
+    // Read by admin only; write denied for all clients (written by Cloudflare Worker / server).
+    match /payments/{txId} {
+      allow read: if isAdmin();
+      allow write: if false;
+    }
+
+    // 7. payment_exceptions/{excId}
+    // Read and resolution update by admin only; create/delete denied for clients.
+    match /payment_exceptions/{excId} {
+      allow read: if isAdmin();
+      allow create, delete: if false;
+      allow update: if isAdmin() &&
+        isValidPaymentExceptionResolution(request.resource.data) &&
+        areImmutableFieldsUnchanged([
+          'excId', 'txId', 'reason', 'rawContent', 'amount', 'referenceCode', 'createdAt'
+        ]);
+    }
+
+    // 8. commands/{commandId}
+    // Read by admin, command actor, or order actor.
+    // Create by signed-in users for UNLOCK on their own order/compartment,
+    // or admin for FORCE_UNLOCK with reason >= 10 chars. Update/delete denied.
+    match /commands/{commandId} {
+      allow read: if isAdmin() || (
+        isAuthenticated() && (
+          resource.data.actorUid == request.auth.uid ||
+          ('orderId' in resource.data && canReadOrderId(resource.data.orderId))
+        )
+      );
+      allow create: if isAuthenticated() &&
+        isValidCommand(request.resource.data) &&
+        request.resource.data.commandId == commandId &&
+        exists(/databases/$(database)/documents/compartments/$(request.resource.data.compartmentId)) &&
+        (
+          (
+            request.resource.data.action == 'UNLOCK' &&
+            (
+              isAdmin() ||
+              ('orderId' in request.resource.data && canReadOrderId(request.resource.data.orderId)) ||
+              isOwnerOfActiveOrder(
+                get(/databases/$(database)/documents/compartments/$(request.resource.data.compartmentId)).data.activeOrderId
+              )
+            )
+          ) || (
+            request.resource.data.action == 'FORCE_UNLOCK' &&
+            isAdmin() &&
+            request.resource.data.reason.size() >= 10
+          )
+        );
+      allow update, delete: if false;
+    }
+
+    // 9. access_logs/{logId}
+    // Append-only audit log: read by admin or actorUid; create by actorUid matching own role.
+    match /access_logs/{logId} {
+      allow read: if isAdmin() || (isAuthenticated() && resource.data.actorUid == request.auth.uid);
+      allow create: if isAuthenticated() &&
+        isValidAccessLog(request.resource.data) &&
+        request.resource.data.actorRole == getUserRole();
+      allow update, delete: if false;
+    }
+
+    // ===============================================================
+    // Default Deny
+    // ===============================================================
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

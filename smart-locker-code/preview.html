@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mô phỏng Smart Locker 4 ngăn</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --primary: #1d4ed8;
+      --ok-bg: #dcfce7; --ok-bd: #16a34a; --ok-tx: #14532d;
+      --res-bg: #fef3c7; --res-bd: #d97706; --res-tx: #78350f;
+      --occ-bg: #dbeafe; --occ-bd: #2563eb; --occ-tx: #1e3a8a;
+      --ovd-bg: #ffedd5; --ovd-bd: #ea580c; --ovd-tx: #7c2d12;
+      --flt-bg: #fee2e2; --flt-bd: #dc2626; --flt-tx: #7f1d1d;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); }
+    header {
+      background: #0f172a; color: #fff; padding: 14px 20px;
+      display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+    }
+    header h1 { margin: 0; font-size: 18px; }
+    .sub { font-size: 12px; color: #cbd5e1; margin-top: 2px; }
+    .badge { padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; display: inline-block; }
+    .online { background: #166534; color: #dcfce7; }
+    .offline { background: #991b1b; color: #fee2e2; }
+    .role-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .role-tabs button {
+      border: 1px solid #475569; background: #1e293b; color: #e2e8f0;
+      padding: 6px 12px; border-radius: 8px; cursor: pointer; font-weight: 600;
+    }
+    .role-tabs button.active { background: #2563eb; border-color: #60a5fa; color: #fff; }
+    main { max-width: 1180px; margin: 16px auto; padding: 0 16px; display: grid; grid-template-columns: 1.05fr 1fr; gap: 16px; }
+    @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .panel h2 { margin: 0 0 10px; font-size: 15px; display: flex; justify-content: space-between; align-items: center; }
+    .grid4 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .comp {
+      border: 2px solid var(--border); border-radius: 12px; padding: 12px; min-height: 124px;
+      display: flex; flex-direction: column; justify-content: space-between; transition: 0.15s;
+    }
+    .comp.AVAILABLE { background: var(--ok-bg); border-color: var(--ok-bd); color: var(--ok-tx); }
+    .comp.RESERVED { background: var(--res-bg); border-color: var(--res-bd); color: var(--res-tx); }
+    .comp.OCCUPIED { background: var(--occ-bg); border-color: var(--occ-bd); color: var(--occ-tx); }
+    .comp.OVERDUE { background: var(--ovd-bg); border-color: var(--ovd-bd); color: var(--ovd-tx); }
+    .comp.FAULT { background: var(--flt-bg); border-color: var(--flt-bd); color: var(--flt-tx); }
+    .comp-title { font-weight: 700; font-size: 15px; display: flex; justify-content: space-between; }
+    .comp-meta { font-size: 12px; margin: 4px 0; }
+    .comp-actions { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 6px; }
+    button, select, input {
+      font-size: 12.5px; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border);
+    }
+    button { background: #fff; cursor: pointer; font-weight: 600; color: var(--text); }
+    button.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    button.danger { background: #dc2626; border-color: #dc2626; color: #fff; }
+    button.warn { background: #d97706; border-color: #d97706; color: #fff; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 8px; }
+    .order-card { border: 1px solid var(--border); border-radius: 10px; padding: 10px; margin-bottom: 8px; background: #f8fafc; }
+    .qr-box {
+      border: 2px dashed #0284c7; background: #f0f9ff; border-radius: 10px; padding: 10px;
+      margin: 8px 0; font-size: 12px;
+    }
+    .log-box {
+      background: #0f172a; color: #e2e8f0; border-radius: 10px; padding: 10px;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 11.5px;
+      height: 200px; overflow-y: auto; line-height: 1.45;
+    }
+    .log-line { margin-bottom: 3px; word-break: break-word; }
+    .log-hw { color: #86efac; }
+    .log-cf { color: #7dd3fc; }
+    .log-err { color: #fca5a5; }
+    .log-ai { color: #d8b4fe; }
+    .full { grid-column: 1 / -1; }
+    .small { font-size: 12px; color: var(--muted); }
+    .chip { font-size: 11px; padding: 2px 7px; border-radius: 6px; background: rgba(255,255,255,0.65); }
+    .list-item { font-size: 12px; border-bottom: 1px solid #e2e8f0; padding: 5px 0; }
+    .toast {
+      position: fixed; bottom: 16px; right: 16px; background: #0f172a; color: #fff;
+      padding: 10px 14px; border-radius: 10px; font-size: 13px; display: none; max-width: 340px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2); z-index: 99;
+    }
+    .assistant-box { border: 1px solid #c4b5fd; background: #f5f3ff; border-radius: 10px; padding: 10px; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Smart Locker 4 ngăn — Mô phỏng tương tác</h1>
+      <div class="sub">ESP32 + 4G LTE • Solenoid 12V &amp; công tắc hành trình • VietQR/SePay/Cloudflare Worker • YuNet/SFace &amp; Gemini</div>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+      <span id="netBadge" class="badge online">4G: ONLINE (-74 dBm)</span>
+      <div class="role-tabs">
+        <button data-role="customer" class="active">Khách hàng</button>
+        <button data-role="shipper">Shipper</button>
+        <button data-role="admin">Admin</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Left: Hardware 4-compartment locker -->
+    <section class="panel">
+      <h2>
+        <span>Tủ mẫu 4 ngăn (LOCKER_01)</span>
+        <span style="display:flex;gap:6px;">
+          <button id="btnToggleNet" onclick="toggleNetwork()">Giả lập mất 4G</button>
+        </span>
+      </h2>
+      <div id="lockerGrid" class="grid4"></div>
+      <div class="row small" style="margin-top:10px;margin-bottom:0;">
+        <span>* Bấm <b>Đóng/Mở cửa</b> để mô phỏng công tắc hành trình vật lý. Đơn chỉ sang <b>STORED</b> / <b>COMPLETED</b> khi cửa báo <b>CLOSED</b>.</span>
+      </div>
+    </section>
+
+    <!-- Right: Role Screen -->
+    <section class="panel">
+      <h2 id="roleTitle">Giao diện Khách hàng</h2>
+      <div id="roleContent"></div>
+
+      <div class="assistant-box">
+        <div style="font-weight:700;font-size:13px;margin-bottom:6px;color:#5b21b6;">Trợ lý hướng dẫn Gemini (mô phỏng an toàn)</div>
+        <div class="row" style="margin-bottom:6px;">
+          <input id="aiInput" type="text" placeholder="Hỏi: chuyển tiền chưa mở / kẹt chốt / mở ngăn 2 giúp tôi..." style="flex:1;min-width:180px;" />
+          <button class="primary" onclick="askGemini()">Hỏi</button>
+        </div>
+        <div id="aiReply" class="small" style="color:#3b0764;">Sẵn sàng hướng dẫn theo ngữ cảnh màn hình. (Không có quyền tự mở khóa tủ.)</div>
+      </div>
+    </section>
+
+    <!-- Bottom: Serial / Cloud Log -->
+    <section class="panel full">
+      <h2>
+        <span>Nhật ký thời gian thực (ESP32 Serial / MQTT / Cloudflare Worker)</span>
+        <button onclick="clearLogs()">Xóa màn hình log</button>
+      </h2>
+      <div id="logBox" class="log-box"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const state = {
+      role: "customer",
+      online: true,
+      rssiDbm: -74,
+      freeHeap: 184320,
+      selectedHours: 2,
+      faceScore: 0.52,
+      faceThreshold: 0.42,
+      faceAttempts: 0,
+      processedTx: new Set(),
+      pendingCmds: new Set(),
+      compartments: [1, 2, 3, 4].map(i => ({
+        id: `LOCKER_01_C${i}`, index: i, status: "AVAILABLE", door: "CLOSED", activeOrderId: null, jamSim: false
+      })),
+      orders: [],
+      paymentExceptions: [],
+      accessLogs: []
+    };
+
+    const STATUS_LABEL = {
+      AVAILABLE: "Trống",
+      RESERVED: "Đang giữ",
+      OCCUPIED: "Có đồ",
+      OVERDUE: "Quá hạn",
+      FAULT: "Lỗi chốt"
+    };
+
+    function nowStr() {
+      return new Date().toLocaleTimeString("vi-VN", { hour12: false });
+    }
+    function log(msg, cls = "") {
+      const box = document.getElementById("logBox");
+      const div = document.createElement("div");
+      div.className = "log-line " + cls;
+      div.textContent = `[${nowStr()}] ${msg}`;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+    function clearLogs() { document.getElementById("logBox").innerHTML = ""; }
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg; el.style.display = "block";
+      clearTimeout(el._t);
+      el._t = setTimeout(() => { el.style.display = "none"; }, 3000);
+    }
+    function shortCode(len = 6) {
+      return Math.random().toString(36).slice(2, 2 + len).toUpperCase();
+    }
+    function addAccessLog(compId, role, method, event, reason) {
+      state.accessLogs.unshift({ ts: nowStr(), compId, role, method, event, reason });
+    }
+
+    // Role switcher
+    document.querySelectorAll(".role-tabs button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".role-tabs button").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.role = btn.dataset.role;
+        render();
+      });
+    });
+
+    function toggleNetwork() {
+      state.online = !state.online;
+      const badge = document.getElementById("netBadge");
+      const btn = document.getElementById("btnToggleNet");
+      if (state.online) {
+        badge.className = "badge online";
+        badge.textContent = `4G: ONLINE (${state.rssiDbm} dBm)`;
+        btn.textContent = "Giả lập mất 4G";
+        log("[4G] Kết nối lại thành công (backoff reset về 2s). Đồng bộ trạng thái 4 cửa.", "log-hw");
+      } else {
+        badge.className = "badge offline";
+        badge.textContent = "4G: OFFLINE (LWT)";
+        btn.textContent = "Khôi phục 4G";
+        log("[4G] Mất sóng! Broker phát LWT OFFLINE. Tạm khóa đặt ngăn mới.", "log-err");
+      }
+      render();
+    }
+
+    function toggleJam(idx) {
+      const c = state.compartments[idx - 1];
+      c.jamSim = !c.jamSim;
+      log(`[SIM] Ngăn ${idx} chế độ kẹt chốt Solenoid: ${c.jamSim ? "BẬT" : "TẮT"}`, c.jamSim ? "log-err" : "");
+      render();
+    }
+
+    function toggleDoor(idx) {
+      const c = state.compartments[idx - 1];
+      const next = c.door === "CLOSED" ? "OPEN" : "CLOSED";
+      c.door = next;
+      log(`[ESP32] Ngăn ${idx} công tắc hành trình → ${next} (debounce 80ms)`, "log-hw");
+
+      const ord = state.orders.find(o => o.orderId === c.activeOrderId);
+      if (next === "CLOSED" && ord) {
+        if (ord.status === "PAID" || ord.status === "DEPOSIT_WAIT") {
+          ord.status = "STORED";
+          c.status = "OCCUPIED";
+          log(`[CLOUD] Nhận DOOR_CLOSED → Đơn ${ord.orderId} chuyển STORED, gửi FCM mời người nhận.`, "log-cf");
+          toast(`Đã đóng kín ngăn ${idx}. Đơn ${ord.orderId} chuyển STORED.`);
+        } else if (ord.status === "PICKUP_OPEN") {
+          ord.status = "COMPLETED";
+          c.status = "AVAILABLE";
+          c.activeOrderId = null;
+          log(`[CLOUD] Nhận DOOR_CLOSED sau lấy đồ → Đơn ${ord.orderId} COMPLETED, giải phóng ngăn ${idx}.`, "log-cf");
+          toast(`Hoàn tất lấy đồ ngăn ${idx}. Ngăn đã Trống.`);
+        }
+      }
+      render();
+    }
+
+    function reserveCompartment(idx) {
+      if (!state.online) { toast("Tủ đang mất 4G, không thể đặt mới."); return; }
+      const c = state.compartments[idx - 1];
+      if (c.status !== "AVAILABLE") { toast(`Ngăn ${idx} hiện không trống.`); return; }
+      const orderId = "ORD" + shortCode(6);
+      const paymentCode = "SL" + shortCode(6);
+      const amount = state.selectedHours * 5000;
+      c.status = "RESERVED";
+      c.activeOrderId = orderId;
+      state.orders.unshift({
+        orderId, type: "SELF_STORAGE", compartmentIndex: idx, compartmentId: c.id,
+        paymentCode, expectedAmount: amount, durationHours: state.selectedHours, status: "PENDING_PAYMENT",
+        lastTxId: null
+      });
+      addAccessLog(c.id, "customer", "APP", "RESERVE", `Giữ ngăn ${state.selectedHours}h`);
+      log(`[FIRESTORE] Transaction AVAILABLE→RESERVED ngăn ${idx}, tạo ${orderId} (${paymentCode}, ${amount}đ).`, "log-cf");
+      render();
+    }
+
+    function cancelOrder(orderId) {
+      const ord = state.orders.find(o => o.orderId === orderId);
+      if (!ord || ord.status !== "PENDING_PAYMENT") return;
+      const c = state.compartments[ord.compartmentIndex - 1];
+      ord.status = "CANCELLED";
+      c.status = "AVAILABLE";
+      c.activeOrderId = null;
+      log(`[FIRESTORE] Hủy đơn ${orderId}, trả ngăn ${c.index} về AVAILABLE.`, "log-cf");
+      render();
+    }
+
+    function simulateWebhook(orderId, mode) {
+      const ord = state.orders.find(o => o.orderId === orderId);
+      if (!ord) return;
+      const txId = mode === "DUPLICATE" && ord.lastTxId ? ord.lastTxId : String(Math.floor(9000000 + Math.random() * 999999));
+
+      if (state.processedTx.has(txId)) {
+        log(`[WORKER] txId=${txId} ĐÃ TỒN TẠI → HTTP 200 { status: "DUPLICATE" } (không cộng trùng).`, "log-cf");
+        toast("Webhook gửi lặp: Worker chặn trùng an toàn.");
+        return;
+      }
+      if (mode === "UNDERPAID") {
+        const amt = Math.max(1000, ord.expectedAmount - 2000);
+        state.paymentExceptions.unshift({
+          excId: "EXC_" + txId, txId, reason: "UNDERPAID", amount: amt,
+          rawContent: ord.paymentCode, status: "OPEN"
+        });
+        log(`[WORKER] txId=${txId} thiếu tiền (${amt}đ < ${ord.expectedAmount}đ) → ghi payment_exceptions UNDERPAID.`, "log-err");
+        toast("Lệch tiền: không mở tủ, đã báo Admin.");
+        render(); return;
+      }
+      if (mode === "UNMATCHED") {
+        state.paymentExceptions.unshift({
+          excId: "EXC_" + txId, txId, reason: "UNMATCHED", amount: ord.expectedAmount,
+          rawContent: "gui tien tu do", status: "OPEN"
+        });
+        log(`[WORKER] txId=${txId} sai nội dung (không tìm thấy mã SL...) → ghi payment_exceptions UNMATCHED.`, "log-err");
+        toast("Sai nội dung CK: đã ghi ngoại lệ cho Admin.");
+        render(); return;
+      }
+      // Valid PAID
+      state.processedTx.add(txId);
+      ord.lastTxId = txId;
+      ord.status = "PAID";
+      log(`[WORKER] Xác thực Apikey OK, txId=${txId}, khớp ${ord.paymentCode} (${ord.expectedAmount}đ) → PAID + FCM.`, "log-cf");
+      toast(`Thanh toán thành công! Đơn ${ord.orderId} đã sẵn sàng mở.`);
+      render();
+    }
+
+    function sendUnlock(idx, orderId, method, force = false, reason = "") {
+      if (!state.online) {
+        log(`[CMD] Thất bại: tủ đang OFFLINE 4G. Lệnh sẽ hết hạn sau 45s nếu không có mạng.`, "log-err");
+        toast("Tủ đang mất kết nối 4G.");
+        return;
+      }
+      if (force && reason.trim().length < 10) {
+        toast("Mở cưỡng bức bắt buộc nhập lý do ≥ 10 ký tự.");
+        return;
+      }
+      const c = state.compartments[idx - 1];
+      const cmdId = "CMD_" + shortCode(6);
+      log(`[MQTT-TX] locker/LOCKER_01/cmd => {"commandId":"${cmdId}","compartmentId":${idx},"pulseMs":${force ? 600 : 500}}`, "log-cf");
+      addAccessLog(c.id, state.role, method, force ? "FORCE_UNLOCK" : "UNLOCK", reason || "Mở ngăn hợp lệ");
+
+      if (c.jamSim) {
+        c.status = "FAULT";
+        log(`[ESP32] Kích lần 1 (500ms) vẫn CLOSED → nghỉ 800ms → kích lần 2 (700ms) vẫn CLOSED → báo JAMMED, khóa ngăn FAULT!`, "log-err");
+        toast(`Ngăn ${idx} kẹt chốt! Đã cô lập FAULT và báo Admin.`);
+        render(); return;
+      }
+
+      c.door = "OPEN";
+      if (orderId) {
+        const ord = state.orders.find(o => o.orderId === orderId);
+        if (ord && ord.status === "STORED") ord.status = "PICKUP_OPEN";
+      }
+      log(`[ESP32] Kích Solenoid 12V ngăn ${idx} (500ms) → công tắc hành trình báo OPEN.`, "log-hw");
+      toast(`Đã mở chốt ngăn ${idx}! Hãy bấm "Đóng cửa" sau khi thao tác.`);
+      render();
+    }
+
+    function unlockWithFace(orderId, idx) {
+      const score = Number(document.getElementById("faceScoreSlider")?.value || state.faceScore);
+      state.faceScore = score;
+      if (score >= state.faceThreshold) {
+        state.faceAttempts = 0;
+        log(`[AI] YuNet 1 mặt → SFace cosine=${score.toFixed(2)} >= ${state.faceThreshold.toFixed(2)} → Xác thực thành công.`, "log-ai");
+        sendUnlock(idx, orderId, "FACE", false, "Xác thực khuôn mặt YuNet+SFace");
+      } else {
+        state.faceAttempts++;
+        log(`[AI] SFace cosine=${score.toFixed(2)} < ${state.faceThreshold.toFixed(2)} (thử sai ${state.faceAttempts}/3).`, "log-err");
+        toast(state.faceAttempts >= 3
+          ? "Sai quá 3 lần! Vui lòng chuyển sang mở bằng App/PIN dự phòng."
+          : `Không khớp khuôn mặt (${state.faceAttempts}/3).`);
+        render();
+      }
+    }
+
+    function shipperCreate() {
+      if (!state.online) { toast("Tủ đang mất 4G."); return; }
+      const idx = Number(document.getElementById("shipComp").value);
+      const track = document.getElementById("shipTrack").value.trim() || "VN" + shortCode(6);
+      const phone = document.getElementById("shipPhone").value.trim() || "0901234567";
+      const c = state.compartments[idx - 1];
+      if (c.status !== "AVAILABLE") { toast(`Ngăn ${idx} không trống.`); return; }
+      const orderId = "DLV" + shortCode(6);
+      c.status = "RESERVED";
+      c.activeOrderId = orderId;
+      state.orders.unshift({
+        orderId, type: "DELIVERY", compartmentIndex: idx, compartmentId: c.id,
+        trackingCode: track, receiverPhone: phone, paymentCode: "", expectedAmount: 0, status: "DEPOSIT_WAIT"
+      });
+      log(`[SHIPPER] Tạo đơn ${orderId} (mã ${track}, SĐT ${phone}) → gửi lệnh UNLOCK ngăn ${idx}.`, "log-cf");
+      sendUnlock(idx, orderId, "APP", false, "Shipper bỏ hàng");
+    }
+
+    function resetFault(idx) {
+      const c = state.compartments[idx - 1];
+      c.status = "AVAILABLE";
+      c.jamSim = false;
+      c.activeOrderId = null;
+      addAccessLog(c.id, "admin", "ADMIN", "RESET_FAULT", "Đã kiểm tra chốt và reset về Trống");
+      log(`[ADMIN] Đặt lại ngăn ${idx} từ FAULT → AVAILABLE.`, "log-cf");
+      render();
+    }
+
+    function resolveExc(excId) {
+      const ex = state.paymentExceptions.find(x => x.excId === excId);
+      if (!ex) return;
+      ex.status = "RESOLVED";
+      log(`[ADMIN] Đã tra soát và đóng ngoại lệ ${excId}.`, "log-cf");
+      render();
+    }
+
+    function askGemini() {
+      const q = document.getElementById("aiInput").value.trim();
+      if (!q) return;
+      const low = q.toLowerCase();
+      let ans = "";
+      if (!state.online) {
+        ans = "Tủ hiện mất kết nối 4G nên tạm khóa đặt mới. Bạn vui lòng thử lại sau hoặc báo Admin.";
+      } else if (low.includes("mở ngăn") || low.includes("giúp tôi mở")) {
+        ans = "Tôi chỉ là trợ lý hướng dẫn nên không thể tự mở khóa tủ. Bạn hãy bấm nút Mở tủ đã xác thực trên màn hình đơn hàng.";
+      } else if (low.includes("tiền") || low.includes("vietqr") || low.includes("chuyển")) {
+        ans = "Hệ thống đối soát tự động qua SePay trong 3–5 giây. Hãy kiểm tra đúng mã SL và số tiền; nếu sai nội dung thì giữ mã tham chiếu để Admin tra soát.";
+      } else if (low.includes("mặt") || low.includes("face") || low.includes("kẹt")) {
+        ans = "Nếu nhận diện khuôn mặt sai 3 lần hãy chuyển sang mở bằng App/PIN. Nếu báo lỗi kẹt chốt FAULT, vui lòng liên hệ Admin để kiểm tra ngàm cửa.";
+      } else {
+        ans = `Bạn đang ở giao diện ${state.role}. Chọn ngăn Trống → thanh toán VietQR (hoặc Shipper bỏ hàng) → mở ngăn và đóng khít cửa sau khi dùng.`;
+      }
+      document.getElementById("aiReply").textContent = ans;
+      log(`[GEMINI] Hỏi="${q}" → "${ans}"`, "log-ai");
+    }
+
+    function render() {
+      // Locker grid
+      const grid = document.getElementById("lockerGrid");
+      grid.innerHTML = state.compartments.map(c => `
+        <div class="comp ${c.status}">
+          <div>
+            <div class="comp-title">
+              <span>Ngăn ${c.index}</span>
+              <span class="chip">${STATUS_LABEL[c.status]}</span>
+            </div>
+            <div class="comp-meta">Cảm biến cửa: <b>${c.door}</b> ${c.jamSim ? "• <b>(Đang kẹt giả lập)</b>" : ""}</div>
+            <div class="comp-meta">${c.activeOrderId ? "Đơn: " + c.activeOrderId : "Không có đơn active"}</div>
+          </div>
+          <div class="comp-actions">
+            <button onclick="toggleDoor(${c.index})">${c.door === "CLOSED" ? "Mở cửa" : "Đóng cửa"}</button>
+            <button onclick="toggleJam(${c.index})">${c.jamSim ? "Bỏ kẹt" : "Giả lập kẹt"}</button>
+          </div>
+        </div>
+      `).join("");
+
+      // Role content
+      const title = document.getElementById("roleTitle");
+      const content = document.getElementById("roleContent");
+
+      if (state.role === "customer") {
+        title.textContent = "Giao diện Khách hàng";
+        const custOrders = state.orders.filter(o => o.type === "SELF_STORAGE");
+        content.innerHTML = `
+          <div class="row">
+            <span class="small">Thời lượng gửi (5.000đ/h):</span>
+            <select onchange="state.selectedHours=Number(this.value)">
+              ${[1,2,4,8].map(h => `<option value="${h}" ${state.selectedHours===h?"selected":""}>${h} giờ (${h*5000}đ)</option>`).join("")}
+            </select>
+            ${[1,2,3,4].map(i => `<button class="primary" onclick="reserveCompartment(${i})" ${!state.online || state.compartments[i-1].status!=="AVAILABLE" ? "disabled" : ""}>Đặt ngăn ${i}</button>`).join("")}
+          </div>
+          <div class="row" style="background:#f8fafc;padding:8px;border-radius:8px;border:1px solid #e2e8f0;">
+            <span class="small">Mô phỏng SFace cosine: <b id="scoreVal">${state.faceScore.toFixed(2)}</b> (ngưỡng ${state.faceThreshold.toFixed(2)})</span>
+            <input id="faceScoreSlider" type="range" min="0.15" max="0.85" step="0.01" value="${state.faceScore}"
+              oninput="document.getElementById('scoreVal').textContent=Number(this.value).toFixed(2);state.faceScore=Number(this.value);" />
+          </div>
+          <div>
+            ${custOrders.length === 0 ? `<div class="small">Chưa có đơn gửi đồ nào. Chọn một ngăn Trống ở trên để bắt đầu.</div>` : ""}
+            ${custOrders.map(o => `
+              <div class="order-card">
+                <div><b>${o.orderId}</b> — Ngăn ${o.compartmentIndex} <span class="chip">${o.status}</span></div>
+                ${o.status === "PENDING_PAYMENT" ? `
+                  <div class="qr-box">
+                    <b>VietQR động:</b> ${o.expectedAmount.toLocaleString("vi-VN")} VNĐ | Nội dung CK: <b>${o.paymentCode}</b>
+                    <div class="row" style="margin-top:6px;margin-bottom:0;">
+                      <button class="primary" onclick="simulateWebhook('${o.orderId}','PAID')">Webhook: Trả đủ</button>
+                      <button class="warn" onclick="simulateWebhook('${o.orderId}','UNDERPAID')">Thiếu tiền</button>
+                      <button class="warn" onclick="simulateWebhook('${o.orderId}','UNMATCHED')">Sai nội dung</button>
+                      <button onclick="cancelOrder('${o.orderId}')">Hủy</button>
+                    </div>
+                  </div>` : ""}
+                ${o.status === "PAID" || o.status === "STORED" ? `
+                  <div class="row" style="margin-top:6px;margin-bottom:0;">
+                    <button class="primary" onclick="sendUnlock(${o.compartmentIndex},'${o.orderId}','APP')">Mở bằng App</button>
+                    <button onclick="unlockWithFace('${o.orderId}',${o.compartmentIndex})" ${state.faceAttempts>=3?"disabled":""}>Mở bằng khuôn mặt</button>
+                    <button onclick="simulateWebhook('${o.orderId}','DUPLICATE')">Test webhook lặp</button>
+                  </div>` : ""}
+              </div>
+            `).join("")}
+          </div>
+        `;
+      } else if (state.role === "shipper") {
+        title.textContent = "Giao diện Shipper";
+        const avail = state.compartments.filter(c => c.status === "AVAILABLE");
+        content.innerHTML = `
+          <div class="row">
+            <select id="shipComp">
+              ${avail.length ? avail.map(c => `<option value="${c.index}">Ngăn ${c.index} (Trống)</option>`).join("") : `<option value="1">Không còn ngăn trống</option>`}
+            </select>
+            <input id="shipTrack" placeholder="Mã vận đơn (vd: SPX123)" />
+            <input id="shipPhone" placeholder="SĐT người nhận" />
+          </div>
+          <div class="row">
+            <button class="primary" onclick="shipperCreate()" ${!state.online || !avail.length ? "disabled" : ""}>Mở ngăn bỏ hàng</button>
+          </div>
+          <div class="small">Sau khi mở ngăn, bấm <b>Đóng cửa</b> trên sơ đồ tủ bên trái để hoàn tất giao hàng (STORED).</div>
+          <div style="margin-top:10px;">
+            ${state.orders.filter(o => o.type === "DELIVERY").map(o => `
+              <div class="order-card"><b>${o.trackingCode}</b> — Ngăn ${o.compartmentIndex} (${o.status}) • SĐT: ${o.receiverPhone}</div>
+            `).join("")}
+          </div>
+        `;
+      } else {
+        title.textContent = "Giao diện Quản trị viên (Admin)";
+        content.innerHTML = `
+          <div class="small" style="margin-bottom:8px;">
+            Chẩn đoán: RSSI <b>${state.online ? state.rssiDbm + " dBm" : "MẤT SÓNG"}</b> • FreeHeap: <b>${state.freeHeap} bytes</b>
+          </div>
+          <div class="row">
+            <input id="forceReason" placeholder="Lý do mở cưỡng bức (≥ 10 ký tự)" style="flex:1;min-width:190px;" />
+            <select id="forceComp">${[1,2,3,4].map(i => `<option value="${i}">Ngăn ${i}</option>`).join("")}</select>
+            <button class="danger" onclick="sendUnlock(Number(document.getElementById('forceComp').value),null,'FORCE',true,document.getElementById('forceReason').value)">Mở cưỡng bức</button>
+          </div>
+          <div class="row">
+            ${state.compartments.filter(c => c.status === "FAULT").map(c => `<button class="warn" onclick="resetFault(${c.index})">Reset lỗi FAULT ngăn ${c.index}</button>`).join("") || `<span class="small">Không có ngăn nào báo lỗi FAULT.</span>`}
+          </div>
+          <div style="margin-top:8px;"><b>Ngoại lệ thanh toán (${state.paymentExceptions.length}):</b></div>
+          ${state.paymentExceptions.length === 0 ? `<div class="small">Chưa có ngoại lệ.</div>` : state.paymentExceptions.map(e => `
+            <div class="list-item">
+              <b>${e.reason}</b> — ${e.amount}đ — "${e.rawContent}" (${e.status})
+              ${e.status === "OPEN" ? `<button onclick="resolveExc('${e.excId}')">Đóng</button>` : ""}
+            </div>`).join("")}
+          <div style="margin-top:8px;"><b>Nhật ký truy cập (${state.accessLogs.length}):</b></div>
+          <div style="max-height:110px;overflow-y:auto;">
+            ${state.accessLogs.slice(0, 8).map(l => `<div class="list-item">[${l.ts}] ${l.compId} • ${l.role} • ${l.method} • ${l.event} (${l.reason})</div>`).join("") || `<div class="small">Chưa có thao tác.</div>`}
+          </div>
+        `;
+      }
+    }
+
+    log("[BOOT] Locker=LOCKER_01 ResetReason=POWERON FreeHeap=184320", "log-hw");
+    log("[4G] Kết nối mạng ổn định. Sẵn sàng nhận lệnh mở khóa.", "log-hw");
+    render();
+  </script>
+</body>
+</html>
