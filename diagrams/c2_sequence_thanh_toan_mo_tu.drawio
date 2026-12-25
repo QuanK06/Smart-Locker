@@ -1,0 +1,84 @@
+<mxfile host="app.diagrams.net" modified="2026-12-25T00:00:00.000Z" agent="Antigravity" version="24.7.17" type="device">
+  <diagram id="c2-sequence-thanh-toan-mo-tu" name="Sequence thanh toán VietQR và mở tủ">
+    <mxGraphModel dx="1200" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1180" pageHeight="680" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="title" value="BIỂU ĐỒ TUẦN TỰ (SEQUENCE DIAGRAM): ĐẶT NGĂN → THANH TOÁN VIETQR → MỞ TỦ" style="text;html=1;strokeColor=none;fillColor=#F1F5F9;align=center;verticalAlign=middle;rounded=1;fontSize=14.5;fontStyle=1;fontColor=#0F172A;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1100" height="44" as="geometry" />
+        </mxCell>
+
+        <!-- Lifelines Headers -->
+        <mxCell id="p_app" value="Android App&#10;(MVVM)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1D4ED8;fontSize=11;fontStyle=1;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="60" y="85" width="150" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="p_fb" value="Firebase&#10;(Firestore / FCM)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7ED;strokeColor=#C2410C;fontSize=11;fontStyle=1;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="300" y="85" width="150" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="p_sepay" value="Ngân hàng /&#10;SePay" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EDE9FE;strokeColor=#6D28D9;fontSize=11;fontStyle=1;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="540" y="85" width="150" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="p_cf" value="Cloudflare&#10;Workers" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E0F2FE;strokeColor=#0284C7;fontSize=11;fontStyle=1;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="760" y="85" width="150" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="p_esp" value="Tủ 4 ngăn&#10;(ESP32 + 4G)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#15803D;fontSize=11;fontStyle=1;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="970" y="85" width="150" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- Vertical dashed lines -->
+        <mxCell id="l1" style="endArrow=none;dashed=1;strokeColor=#94A3B8;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="135" y="135" as="sourcePoint"/><mxPoint x="135" y="600" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="l2" style="endArrow=none;dashed=1;strokeColor=#94A3B8;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="375" y="135" as="sourcePoint"/><mxPoint x="375" y="600" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="l3" style="endArrow=none;dashed=1;strokeColor=#94A3B8;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="615" y="135" as="sourcePoint"/><mxPoint x="615" y="600" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="l4" style="endArrow=none;dashed=1;strokeColor=#94A3B8;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="835" y="135" as="sourcePoint"/><mxPoint x="835" y="600" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="l5" style="endArrow=none;dashed=1;strokeColor=#94A3B8;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="1045" y="135" as="sourcePoint"/><mxPoint x="1045" y="600" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+        <!-- Messages -->
+        <mxCell id="m1" value="1. Transaction giữ ngăn (RESERVED, 5 phút)" style="endArrow=classic;html=1;strokeColor=#1D4ED8;fontSize=10.5;fontFamily=Times New Roman;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="135" y="175" as="sourcePoint"/><mxPoint x="375" y="175" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m2" value="2. Trả orderId + paymentCode (SL...)" style="endArrow=open;dashed=1;html=1;strokeColor=#C2410C;fontSize=10.5;fontFamily=Times New Roman;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="375" y="215" as="sourcePoint"/><mxPoint x="135" y="215" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m3" value="3. Khách quét VietQR &amp; chuyển khoản" style="endArrow=classic;html=1;strokeColor=#6D28D9;fontSize=10.5;fontFamily=Times New Roman;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="135" y="260" as="sourcePoint"/><mxPoint x="615" y="260" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m4" value="4. POST Webhook SePay (txId, amount, content)" style="endArrow=classic;html=1;strokeColor=#0284C7;fontSize=10.5;fontFamily=Times New Roman;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="615" y="305" as="sourcePoint"/><mxPoint x="835" y="305" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m5" value="5. Ghi payments/{txId}, orders → PAID" style="endArrow=classic;html=1;strokeColor=#0284C7;fontSize=10.5;fontFamily=Times New Roman;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="835" y="350" as="sourcePoint"/><mxPoint x="375" y="350" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m6" value="6. HTTP 200 OK" style="endArrow=open;dashed=1;html=1;strokeColor=#0284C7;fontSize=10.5;fontFamily=Times New Roman;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="835" y="388" as="sourcePoint"/><mxPoint x="615" y="388" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m7" value="7. Snapshot / FCM báo đã thanh toán" style="endArrow=open;dashed=1;html=1;strokeColor=#C2410C;fontSize=10.5;fontFamily=Times New Roman;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="375" y="425" as="sourcePoint"/><mxPoint x="135" y="425" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m8" value="8. Yêu cầu mở tủ (App hoặc YuNet + SFace)" style="endArrow=classic;html=1;strokeColor=#1D4ED8;fontSize=10.5;fontFamily=Times New Roman;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="135" y="468" as="sourcePoint"/><mxPoint x="375" y="468" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m9" value="9. Đẩy lệnh UNLOCK (commandId, expiresAt)" style="endArrow=classic;html=1;strokeColor=#15803D;fontSize=10.5;fontFamily=Times New Roman;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="375" y="510" as="sourcePoint"/><mxPoint x="1045" y="510" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m10" value="10. ACK + DOOR_OPEN → DOOR_CLOSED (công tắc hành trình)" style="endArrow=open;dashed=1;html=1;strokeColor=#15803D;fontSize=10.5;fontFamily=Times New Roman;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="1045" y="555" as="sourcePoint"/><mxPoint x="375" y="555" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+        <mxCell id="cap" value="Hình 2.2. Biểu đồ tuần tự end-to-end cho luồng đặt ngăn, thanh toán VietQR qua SePay và mở tủ qua 4G" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=11;fontStyle=2;fontColor=#334155;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="40" y="620" width="1100" height="26" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

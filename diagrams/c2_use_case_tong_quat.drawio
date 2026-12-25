@@ -1,0 +1,109 @@
+<mxfile host="app.diagrams.net" modified="2026-12-25T00:00:00.000Z" agent="Antigravity" version="24.7.17" type="device">
+  <diagram id="c2-use-case-tong-quat" name="Use Case tổng quát Smart Locker">
+    <mxGraphModel dx="1220" dy="760" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="760" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="title" value="BIỂU ĐỒ USE CASE TỔNG QUÁT HỆ THỐNG SMART LOCKER 4 NGĂN" style="text;html=1;strokeColor=none;fillColor=#F1F5F9;align=center;verticalAlign=middle;rounded=1;fontSize=15;fontStyle=1;fontColor=#0F172A;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1120" height="44" as="geometry" />
+        </mxCell>
+
+        <!-- System Boundary -->
+        <mxCell id="sys" value="Hệ thống Tủ giao nhận hàng và gửi đồ thông minh (Smart Locker 4 ngăn)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#0F172A;strokeWidth=2;verticalAlign=top;spacingTop=10;fontSize=12.5;fontStyle=1;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="230" y="85" width="740" height="600" as="geometry" />
+        </mxCell>
+
+        <!-- Left Actors -->
+        <mxCell id="act_cust" value="Khách hàng" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;fillColor=#DBEAFE;strokeColor=#1D4ED8;fontSize=11.5;fontStyle=1;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="80" y="190" width="45" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="act_ship" value="Shipper" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;fillColor=#DCFCE7;strokeColor=#15803D;fontSize=11.5;fontStyle=1;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="80" y="420" width="45" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Right Actors -->
+        <mxCell id="act_adm" value="Admin" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;fillColor=#FEF3C7;strokeColor=#B45309;fontSize=11.5;fontStyle=1;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="1065" y="170" width="45" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="act_sepay" value="SePay /&#10;Ngân hàng" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;fillColor=#EDE9FE;strokeColor=#6D28D9;fontSize=11;fontStyle=1;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="1065" y="340" width="45" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="act_esp" value="Tủ 4 ngăn&#10;(ESP32 + 4G)" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;fillColor=#FEE2E2;strokeColor=#B91C1C;fontSize=11;fontStyle=1;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="1065" y="510" width="45" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Use Cases Col 1 (Customer) -->
+        <mxCell id="uc01" value="UC-01: Đăng nhập &amp; phân quyền" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#475569;fontSize=11;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="275" y="125" width="215" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="uc02" value="UC-02: Đặt ngăn gửi đồ tạm thời" style="ellipse;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1D4ED8;fontSize=11;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="275" y="190" width="215" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="uc03" value="UC-03: Thanh toán VietQR &amp; đối soát" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EDE9FE;strokeColor=#6D28D9;fontSize=11;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="275" y="255" width="215" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="uc04" value="UC-04: Đăng ký mẫu khuôn mặt" style="ellipse;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1D4ED8;fontSize=11;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="275" y="320" width="215" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="uc05" value="UC-05: Mở tủ nhận hàng (App / AI Face)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1D4ED8;fontSize=11;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="275" y="385" width="225" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="uc06" value="UC-06: Hỏi trợ lý hướng dẫn Gemini" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EDE9FE;strokeColor=#6D28D9;fontSize=11;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="275" y="455" width="215" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- Use Cases Col 2 (Shipper & Hardware / Admin) -->
+        <mxCell id="uc07" value="UC-07: Shipper tạo đơn &amp; bỏ hàng" style="ellipse;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#15803D;fontSize=11;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="275" y="525" width="220" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="uc08" value="UC-08: Đồng bộ trạng thái cửa &amp; heartbeat" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#B91C1C;fontSize=11;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="650" y="525" width="250" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="uc09" value="UC-09: Giám sát 4 ngăn &amp; nhật ký" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#B45309;fontSize=11;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="650" y="145" width="235" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="uc10" value="UC-10: Mở khóa cưỡng bức &amp; reset FAULT" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#B45309;fontSize=11;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="650" y="220" width="250" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="uc11" value="UC-11: Xử lý thanh toán lệch / quá hạn" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#B45309;fontSize=11;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="650" y="300" width="245" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="uc12" value="UC-12: Xử lý ngoại lệ kẹt chốt / mất 4G" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#B91C1C;fontSize=11;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="650" y="405" width="245" height="52" as="geometry" />
+        </mxCell>
+
+        <!-- Associations -->
+        <mxCell id="a_c1" style="endArrow=none;html=1;strokeColor=#1D4ED8;" edge="1" parent="1" source="act_cust" target="uc01" />
+        <mxCell id="a_c2" style="endArrow=none;html=1;strokeColor=#1D4ED8;" edge="1" parent="1" source="act_cust" target="uc02" />
+        <mxCell id="a_c3" style="endArrow=none;html=1;strokeColor=#1D4ED8;" edge="1" parent="1" source="act_cust" target="uc03" />
+        <mxCell id="a_c4" style="endArrow=none;html=1;strokeColor=#1D4ED8;" edge="1" parent="1" source="act_cust" target="uc04" />
+        <mxCell id="a_c5" style="endArrow=none;html=1;strokeColor=#1D4ED8;" edge="1" parent="1" source="act_cust" target="uc05" />
+        <mxCell id="a_c6" style="endArrow=none;html=1;strokeColor=#1D4ED8;" edge="1" parent="1" source="act_cust" target="uc06" />
+
+        <mxCell id="a_s1" style="endArrow=none;html=1;strokeColor=#15803D;" edge="1" parent="1" source="act_ship" target="uc01" />
+        <mxCell id="a_s2" style="endArrow=none;html=1;strokeColor=#15803D;" edge="1" parent="1" source="act_ship" target="uc07" />
+        <mxCell id="a_s3" style="endArrow=none;html=1;strokeColor=#15803D;" edge="1" parent="1" source="act_ship" target="uc06" />
+
+        <mxCell id="a_a1" style="endArrow=none;html=1;strokeColor=#B45309;" edge="1" parent="1" source="act_adm" target="uc09" />
+        <mxCell id="a_a2" style="endArrow=none;html=1;strokeColor=#B45309;" edge="1" parent="1" source="act_adm" target="uc10" />
+        <mxCell id="a_a3" style="endArrow=none;html=1;strokeColor=#B45309;" edge="1" parent="1" source="act_adm" target="uc11" />
+
+        <mxCell id="a_sp" style="endArrow=none;html=1;strokeColor=#6D28D9;" edge="1" parent="1" source="uc03" target="act_sepay" />
+        <mxCell id="a_e1" style="endArrow=none;html=1;strokeColor=#B91C1C;" edge="1" parent="1" source="uc05" target="act_esp" />
+        <mxCell id="a_e2" style="endArrow=none;html=1;strokeColor=#B91C1C;" edge="1" parent="1" source="uc07" target="act_esp" />
+        <mxCell id="a_e3" style="endArrow=none;html=1;strokeColor=#B91C1C;" edge="1" parent="1" source="uc08" target="act_esp" />
+        <mxCell id="a_e4" style="endArrow=none;html=1;strokeColor=#B91C1C;" edge="1" parent="1" source="uc12" target="act_esp" />
+
+        <!-- Include dashed -->
+        <mxCell id="inc1" value="&lt;&lt;include&gt;&gt;" style="dashed=1;endArrow=open;html=1;strokeColor=#475569;fontSize=9.5;fontFamily=Times New Roman;" edge="1" parent="1" source="uc02" target="uc03">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="cap" value="Hình 2.1. Biểu đồ Use Case tổng quát cho 3 vai trò người dùng và 2 tác nhân hệ thống (SePay, ESP32)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=11;fontStyle=2;fontColor=#334155;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="40" y="705" width="1120" height="26" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
