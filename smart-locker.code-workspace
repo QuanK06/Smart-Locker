@@ -1,0 +1,28 @@
+{
+  "folders": [
+    {
+      "name": "Báo cáo & Sơ đồ (PTTKHT)",
+      "path": "."
+    },
+    {
+      "name": "Firmware ESP32 (PlatformIO)",
+      "path": "smart-locker-code/firmware"
+    },
+    {
+      "name": "Backend (Cloudflare Worker & Firebase)",
+      "path": "smart-locker-code/backend"
+    },
+    {
+      "name": "Android App (Jetpack Compose MVVM)",
+      "path": "smart-locker-code/android"
+    }
+  ],
+  "settings": {
+    "files.encoding": "utf8",
+    "files.exclude": {
+      "**/__pycache__": true,
+      "**/.gradle": true,
+      "**/.pio": true
+    }
+  }
+}
