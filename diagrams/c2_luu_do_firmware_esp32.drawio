@@ -1,0 +1,56 @@
+<mxfile host="app.diagrams.net" modified="2026-12-25T00:00:00.000Z" agent="Antigravity" version="24.7.17" type="device">
+  <diagram id="c2-luu-do-firmware-esp32" name="Lưu đồ thuật toán firmware ESP32">
+    <mxGraphModel dx="1180" dy="740" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1160" pageHeight="720" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="title" value="LƯU ĐỒ THUẬT TOÁN XỬ LÝ LỆNH MỞ CHỐT VÀ PHÁT HIỆN KẸT TRÊN FIRMWARE ESP32" style="text;html=1;strokeColor=none;fillColor=#F1F5F9;align=center;verticalAlign=middle;rounded=1;fontSize=14.5;fontStyle=1;fontColor=#0F172A;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1080" height="44" as="geometry" />
+        </mxCell>
+
+        <mxCell id="start" value="Bắt đầu / Khởi tạo&#10;Relay HIGH (khóa), đọc NVS&#10;Khởi động 2 task FreeRTOS + TWDT" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1D4ED8;strokeWidth=1.5;fontSize=11;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="410" y="85" width="340" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="wait" value="Nhận lệnh JSON từ 4G (CommandQueue)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#475569;strokeWidth=1.5;fontSize=11;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="430" y="180" width="300" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="chk1" value="commandId mới &amp;&#10;chưa quá expiresAt?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#B45309;strokeWidth=1.5;fontSize=11;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="455" y="255" width="250" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="rej" value="Bỏ qua / gửi ACK cũ&#10;hoặc báo EXPIRED" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#64748B;fontSize=11;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="815" y="268" width="225" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="pulse1" value="Kích xung Relay lần 1 (500 ms)&#10;(Khóa liên động: 1 chốt duy nhất)&#10;Lưu commandId vào ring-buffer" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#15803D;strokeWidth=1.5;fontSize=11;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="425" y="368" width="310" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="chk_open1" value="Sau 600 ms:&#10;Cảm biến báo OPEN?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#B45309;strokeWidth=1.5;fontSize=11;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="455" y="458" width="250" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="retry" value="Nghỉ 800 ms hồi áp →&#10;Kích lần 2 (700 ms)&#10;Đọc lại cảm biến cửa" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF7ED;strokeColor=#C2410C;strokeWidth=1.5;fontSize=11;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="780" y="465" width="260" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="ok" value="Gửi ACK + DOOR_OPEN&#10;Theo dõi đến khi DOOR_CLOSED&#10;(Cảnh báo nếu mở quá 60s)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#15803D;strokeWidth=1.5;fontSize=11;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="120" y="465" width="255" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="jam" value="Báo JAMMED → Đổi ngăn FAULT&#10;Gửi FCM khẩn cho Admin" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#B91C1C;strokeWidth=1.5;fontSize=11;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="780" y="575" width="260" height="58" as="geometry" />
+        </mxCell>
+
+        <!-- Edges -->
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#475569;strokeWidth=1.5;" edge="1" parent="1" source="start" target="wait"/>
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#475569;strokeWidth=1.5;" edge="1" parent="1" source="wait" target="chk1"/>
+        <mxCell id="e3" value="Sai / Hết hạn" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#64748B;fontSize=10;" edge="1" parent="1" source="chk1" target="rej"/>
+        <mxCell id="e4" value="Hợp lệ" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#15803D;fontSize=10;" edge="1" parent="1" source="chk1" target="pulse1"/>
+        <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#15803D;strokeWidth=1.5;" edge="1" parent="1" source="pulse1" target="chk_open1"/>
+        <mxCell id="e6" value="Có (Mở)" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#15803D;fontSize=10;" edge="1" parent="1" source="chk_open1" target="ok"/>
+        <mxCell id="e7" value="Vẫn đóng" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#C2410C;fontSize=10;" edge="1" parent="1" source="chk_open1" target="retry"/>
+        <mxCell id="e8" value="Vẫn đóng" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#B91C1C;fontSize=10;" edge="1" parent="1" source="retry" target="jam"/>
+
+        <mxCell id="cap" value="Hình 2.4. Lưu đồ thuật toán điều khiển xung mở chốt Solenoid 12V, chống trùng lệnh và phát hiện kẹt trên ESP32" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=11;fontStyle=2;fontColor=#334155;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="40" y="660" width="1080" height="26" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
